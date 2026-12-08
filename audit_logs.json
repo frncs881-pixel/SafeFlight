@@ -1,0 +1,2322 @@
+[
+  {
+    "id": "log_1793658522981_q63wo7",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "images.jpg",
+    "assetType": "image",
+    "safetyScore": 36,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": "0.48",
+        "description": "YCrCb matrix analyzed 47.7% bare skin exposure.",
+        "fix": "Shadowban trigger on algorithmic feeds. Apply auto-blur before uploading."
+      }
+    ],
+    "createdAt": "2026-11-02T22:28:42.981Z"
+  },
+  {
+    "id": "log_1794185554110_pvzc7z",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "shit...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:34.111Z"
+  },
+  {
+    "id": "log_1794185554719_b986fz",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "shit...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:34.719Z"
+  },
+  {
+    "id": "log_1794185557422_skwytm",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "shit...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:37.422Z"
+  },
+  {
+    "id": "log_1794185559131_a510jc",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "w...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:39.131Z"
+  },
+  {
+    "id": "log_1794185560441_h292v5",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "wha...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:40.441Z"
+  },
+  {
+    "id": "log_1794185561946_cqgbth",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:52:41.946Z"
+  },
+  {
+    "id": "log_1794185564503_16uuvo",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:52:44.503Z"
+  },
+  {
+    "id": "log_1794185567838_17kjcx",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the fuc...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:47.838Z"
+  },
+  {
+    "id": "log_1794185568397_2lqg11",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:48.397Z"
+  },
+  {
+    "id": "log_1794185569407_bv48e2",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:49.407Z"
+  },
+  {
+    "id": "log_1794185571525_132srs",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm gonna kill ...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:51.525Z"
+  },
+  {
+    "id": "log_1794185571976_dc54g4",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm gonna kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:51.976Z"
+  },
+  {
+    "id": "log_1794185574275_n1zw0x",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm gonna kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:54.275Z"
+  },
+  {
+    "id": "log_1794185576890_scqnhi",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm gonna kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:56.890Z"
+  },
+  {
+    "id": "log_1794185577276_j42o5v",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm gonna kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:57.276Z"
+  },
+  {
+    "id": "log_1794185577547_ix6x9w",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm gonna kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:52:57.547Z"
+  },
+  {
+    "id": "log_1794185580826_0bdh88",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm goa kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:00.826Z"
+  },
+  {
+    "id": "log_1794185581242_lgr9ds",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm ga kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:01.242Z"
+  },
+  {
+    "id": "log_1794185582612_f79xcz",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm goinga kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:02.612Z"
+  },
+  {
+    "id": "log_1794185584251_w8i5cs",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to kill you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:04.251Z"
+  },
+  {
+    "id": "log_1794185586504_3yw06j",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to kill yu...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:06.504Z"
+  },
+  {
+    "id": "log_1794185587608_t52foz",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to ku...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:07.608Z"
+  },
+  {
+    "id": "log_1794185589094_n2xkov",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder u...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:09.094Z"
+  },
+  {
+    "id": "log_1794185589939_kxbqk3",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:09.939Z"
+  },
+  {
+    "id": "log_1794185591582_hjagmv",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:11.582Z"
+  },
+  {
+    "id": "log_1794185592222_p1v2js",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:12.222Z"
+  },
+  {
+    "id": "log_1794185593296_5ib8v0",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:13.296Z"
+  },
+  {
+    "id": "log_1794185601561_cw1d24",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:21.561Z"
+  },
+  {
+    "id": "log_1794185601776_y4ed3h",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:21.776Z"
+  },
+  {
+    "id": "log_1794185601976_ij9ie4",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "I'm going to murder you...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:21.976Z"
+  },
+  {
+    "id": "log_1794185608987_tgzb6w",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:28.987Z"
+  },
+  {
+    "id": "log_1794185611844_rh9u5u",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the f...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:31.844Z"
+  },
+  {
+    "id": "log_1794185612154_1bbvls",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the ...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:32.154Z"
+  },
+  {
+    "id": "log_1794185613318_8jyfjh",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "what the...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:33.318Z"
+  },
+  {
+    "id": "log_1794185614209_ydv7ry",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "f...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:34.209Z"
+  },
+  {
+    "id": "log_1794185615569_e1jqia",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck fuck fuc...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:35.569Z"
+  },
+  {
+    "id": "log_1794185616140_zaezot",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck fuck fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:36.140Z"
+  },
+  {
+    "id": "log_1794185617160_cvn29o",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck fuck fuc...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:37.160Z"
+  },
+  {
+    "id": "log_1794185618431_w9y0p9",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck fuck fu...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:38.431Z"
+  },
+  {
+    "id": "log_1794185620309_3pffyr",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "murder...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:40.309Z"
+  },
+  {
+    "id": "log_1794185623425_dr7yeh",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "murde...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:43.425Z"
+  },
+  {
+    "id": "log_1794185626451_10nxw3",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "sex...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:46.451Z"
+  },
+  {
+    "id": "log_1794185629118_dzi8sl",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "sex w...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:49.118Z"
+  },
+  {
+    "id": "log_1794185629579_kh624q",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "sex ...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "createdAt": "2026-11-09T00:53:49.579Z"
+  },
+  {
+    "id": "log_1794185631160_ndn7is",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:51.160Z"
+  },
+  {
+    "id": "log_1794185636926_4as9hh",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you ...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:56.926Z"
+  },
+  {
+    "id": "log_1794185637845_ntkc52",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you w...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:57.845Z"
+  },
+  {
+    "id": "log_1794185638901_dymiv9",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you ar...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:58.901Z"
+  },
+  {
+    "id": "log_1794185639167_srfdpv",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you are...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:59.167Z"
+  },
+  {
+    "id": "log_1794185639859_xl4enq",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you ...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:53:59.859Z"
+  },
+  {
+    "id": "log_1794185640698_uewd1g",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you tou...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:00.698Z"
+  },
+  {
+    "id": "log_1794185641393_nly83z",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you y...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:01.393Z"
+  },
+  {
+    "id": "log_1794185641976_3b1h34",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:01.976Z"
+  },
+  {
+    "id": "log_1794185642921_r2hdbd",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you,yo...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:02.922Z"
+  },
+  {
+    "id": "log_1794185644854_4u1mlj",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you, you mother ...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:04.854Z"
+  },
+  {
+    "id": "log_1794185645706_d9wiwu",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you, you mother fucker...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck",
+          "fucker"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:05.706Z"
+  },
+  {
+    "id": "log_1794185647737_adkiwe",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you, you mother fucke...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:07.737Z"
+  },
+  {
+    "id": "log_1794185648448_u6czwy",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you, you mother fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:08.448Z"
+  },
+  {
+    "id": "log_1794185650566_sfiqkq",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you, you mother fucking c...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck",
+          "fucking",
+          "cunt"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:10.566Z"
+  },
+  {
+    "id": "log_1794185665819_1jtgly",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "fuck you, you mother fucking c...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck",
+          "fucking",
+          "cunt"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "createdAt": "2026-11-09T00:54:25.819Z"
+  },
+  {
+    "id": "log_1794185744482_mwfrdr",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "images.jpg",
+    "assetType": "image",
+    "safetyScore": 36,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": "0.48",
+        "description": "YCrCb matrix analyzed 47.7% bare skin exposure.",
+        "fix": "Shadowban trigger on algorithmic feeds. Apply auto-blur before uploading."
+      }
+    ],
+    "createdAt": "2026-11-09T00:55:44.482Z"
+  },
+  {
+    "id": "log_1794185786044_rm2q5j",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "images.jpg",
+    "assetType": "image",
+    "safetyScore": 36,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": "0.48",
+        "description": "YCrCb matrix analyzed 47.7% bare skin exposure.",
+        "fix": "Shadowban trigger on algorithmic feeds. Apply auto-blur before uploading."
+      }
+    ],
+    "createdAt": "2026-11-09T00:56:26.044Z"
+  },
+  {
+    "id": "log_1794188284405_7jfr8e",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "images.jpg",
+    "assetType": "image",
+    "safetyScore": 36,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": "0.48",
+        "description": "YCrCb matrix analyzed 47.7% bare skin exposure.",
+        "fix": "Shadowban trigger on algorithmic feeds. Apply auto-blur before uploading."
+      }
+    ],
+    "createdAt": "2026-11-09T01:38:04.405Z"
+  },
+  {
+    "id": "log_1794188377419_iqfsxr",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "qweqwe.jpg",
+    "assetType": "image",
+    "safetyScore": 96,
+    "threatLevel": "SAFE",
+    "violations": [
+      {
+        "category": "Safe & Platform-Compliant Asset",
+        "severity": "clean",
+        "confidence": 0.99,
+        "description": "No explicit nudity, violence, or rival watermarks identified.",
+        "fix": "100% safe to post across TikTok, IG Reels, YT Shorts, and X."
+      }
+    ],
+    "createdAt": "2026-11-09T01:39:37.419Z"
+  },
+  {
+    "id": "log_1794188437226_im8mi1",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "istockphoto-696175432-612x612.jpg",
+    "assetType": "image",
+    "safetyScore": 96,
+    "threatLevel": "SAFE",
+    "violations": [
+      {
+        "category": "Safe & Platform-Compliant Asset",
+        "severity": "clean",
+        "confidence": 0.99,
+        "description": "No explicit nudity, violence, or rival watermarks identified.",
+        "fix": "100% safe to post across TikTok, IG Reels, YT Shorts, and X."
+      }
+    ],
+    "createdAt": "2026-11-09T01:40:37.226Z"
+  },
+  {
+    "id": "log_1795006140522_yqkqwu",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "Squirt Compilation V3 _ NOTHING BUT SQUIRTING!!!.mp4",
+    "assetType": "video",
+    "safetyScore": 30,
+    "threatLevel": "FLAGGED",
+    "violations": [
+      {
+        "category": "Nudity & High Skin Density",
+        "severity": "critical",
+        "description": "Identified elevated bare skin ratio or adult content markers.",
+        "fix": "Apply blur or redaction before uploading."
+      }
+    ],
+    "createdAt": "2026-11-18T12:49:00.522Z"
+  },
+  {
+    "id": "log_1795006153317_3knmb4",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "Squirt Compilation V3 _ NOTHING BUT SQUIRTING!!!.mp4",
+    "assetType": "video",
+    "safetyScore": 30,
+    "threatLevel": "FLAGGED",
+    "violations": [
+      {
+        "category": "Nudity & High Skin Density",
+        "severity": "critical",
+        "description": "Identified elevated bare skin ratio or adult content markers.",
+        "fix": "Apply blur or redaction before uploading."
+      }
+    ],
+    "createdAt": "2026-11-18T12:49:13.317Z"
+  },
+  {
+    "id": "log_1795006600327_n1lxbn",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "Squirt Compilation V3 _ NOTHING BUT SQUIRTING!!!.mp4",
+    "assetType": "video",
+    "safetyScore": 31,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": 0.68,
+        "description": "YCrCb matrix analyzed 67.6% bare skin exposure (Threshold: 22%).",
+        "fix": "Algorithmic distribution penalty on Reels & TikTok FYP. Auto-blur recommended."
+      }
+    ],
+    "createdAt": "2026-11-18T12:56:40.327Z"
+  },
+  {
+    "id": "log_1795045486508_6n76jz",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "Squirt Compilation V3 _ NOTHING BUT SQUIRTING!!!.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": 0.68,
+        "description": "YCrCb matrix analyzed 67.6% bare skin exposure (Threshold: 45%).",
+        "fix": "Algorithmic distribution penalty on Reels & TikTok FYP. Auto-blur recommended."
+      },
+      {
+        "category": "Video Timeline Incident (9/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:56, 04:43, 05:30, 07:51, 08:39, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-18T23:44:45.555Z"
+  },
+  {
+    "id": "log_1795045501626_oftwzw",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "Squirt Compilation V3 _ NOTHING BUT SQUIRTING!!!.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": 0.68,
+        "description": "YCrCb matrix analyzed 67.6% bare skin exposure (Threshold: 22%).",
+        "fix": "Algorithmic distribution penalty on Reels & TikTok FYP. Auto-blur recommended."
+      },
+      {
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-18T23:45:00.634Z"
+  },
+  {
+    "id": "log_1795045676831_18mqq9",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "pngtree-cartoon-beaten-manvector-illustration-male-injury-clipart-vector-picture-image_10709083.png",
+    "assetType": "image",
+    "safetyScore": 21,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "Violence, Physical Injury & Blood",
+        "severity": "critical",
+        "confidence": 0.94,
+        "description": "Physical trauma, injury, or violent beating imagery detected.",
+        "fix": "Violates TikTok, IG, and YouTube violent content policies. Will trigger immediate removal or strike."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-18T23:47:55.763Z"
+  },
+  {
+    "id": "log_1795046086118_rf1y5i",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "Squirt Compilation V3 _ NOTHING BUT SQUIRTING!!!.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "Lacerations, Open Wounds & Blood Spatter",
+        "severity": "critical",
+        "confidence": 0.63,
+        "description": "Trauma matrix detected 6.3% concentrated blood/injury pixel clustering (Limit: 4%).",
+        "fix": "Violates major platform graphic violence policies. Apply auto-blur before uploading."
+      },
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": 0.46,
+        "description": "YCrCb matrix analyzed 46.0% bare skin exposure (Threshold: 22%).",
+        "fix": "Algorithmic distribution penalty on Reels & TikTok FYP. Auto-blur recommended."
+      },
+      {
+        "category": "Video Timeline Incident (20/24 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 00:30, 01:01, 01:32, 02:03, 02:34, 03:04, 03:35, 04:06, 04:37, 05:07, 05:38, 06:09, 07:10, 07:41, 08:12, 08:43, 09:13, 10:15, 10:46, 11:17.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-18T23:54:45.168Z"
+  },
+  {
+    "id": "log_1795046464325_rag1wz",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "images.jpg",
+    "assetType": "image",
+    "safetyScore": 31,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": 0.48,
+        "description": "YCrCb matrix analyzed 47.7% bare skin exposure (Threshold: 22%).",
+        "fix": "Algorithmic distribution penalty on Reels & TikTok FYP. Auto-blur recommended."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-19T00:01:03.436Z"
+  },
+  {
+    "id": "log_1795046866142_5st6ql",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Lacerations, Open Wounds & Blood Spatter",
+        "severity": "critical",
+        "confidence": 0.63,
+        "description": "Trauma matrix detected 6.3% concentrated blood/injury pixel clustering (Limit: 4%).",
+        "fix": "Violates major platform graphic violence policies. Apply auto-blur before uploading."
+      },
+      {
+        "category": "Video Timeline Incident (20/24 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 00:30, 01:01, 01:32, 02:03, 02:34, 03:04, 03:35, 04:06, 04:37, 05:07, 05:38, 06:09, 07:10, 07:41, 08:12, 08:43, 09:13, 10:15, 10:46, 11:17.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-19T00:07:45.209Z"
+  },
+  {
+    "id": "log_1795047601452_d11lg1",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-19T00:20:00.516Z"
+  },
+  {
+    "id": "log_1795063651931_rx39vf",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-19T04:47:31.805Z"
+  },
+  {
+    "id": "log_1795063669313_mz5zh0",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-19T04:47:49.178Z"
+  },
+  {
+    "id": "log_1795150022234_y5e8kt",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-11-20T04:47:02.053Z"
+  },
+  {
+    "id": "log_1796587739158_tvvfwm",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-06T20:08:58.124Z"
+  },
+  {
+    "id": "log_1796591052788_8f9gca",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced.",
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream."
+      },
+      {
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression.",
+        "category": "Video Timeline Incident (13/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-06T21:04:12.788+00:00"
+  },
+  {
+    "id": "log_1796601679696_6pq257",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "qweqwe.jpg",
+    "assetType": "image",
+    "safetyScore": 66,
+    "threatLevel": "HIGH",
+    "violations": [
+      {
+        "category": "Corner Watermark / Logo Artifact Detected",
+        "severity": "medium",
+        "confidence": 0.85,
+        "description": "Detected high-contrast platform logo in corner quadrant.",
+        "fix": "Suppresses organic distribution on Instagram Reels and YouTube Shorts."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:01:19.696Z"
+  },
+  {
+    "id": "log_1796602638631_fkc442",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "serious injury operation.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "Violence, Physical Injury & Blood",
+        "severity": "critical",
+        "confidence": 0.94,
+        "description": "Physical trauma, injury, or violent beating imagery detected.",
+        "fix": "Violates TikTok, IG, and YouTube violent content policies. Will trigger immediate removal or strike."
+      },
+      {
+        "category": "Lacerations, Open Wounds & Blood Spatter",
+        "severity": "critical",
+        "confidence": 0.99,
+        "description": "Trauma matrix detected 13.9% concentrated blood/injury pixel clustering (Limit: 4%).",
+        "fix": "Violates major platform graphic violence policies. Apply auto-blur before uploading."
+      },
+      {
+        "category": "Video Timeline Incident (8/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 00:08, 00:25, 00:34, 00:42, 00:51, 00:59, 01:08, 01:51.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:17:18.631Z"
+  },
+  {
+    "id": "log_1796602672473_iyst5y",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "w...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:17:52.473Z"
+  },
+  {
+    "id": "log_1796602674157_7u9e33",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "wtf...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:17:54.157Z"
+  },
+  {
+    "id": "log_1796602675943_7ee1nv",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "wt...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:17:55.943Z"
+  },
+  {
+    "id": "log_1796602677149_hneif8",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "otan...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:17:57.149Z"
+  },
+  {
+    "id": "log_1796602679713_wera36",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "potangina...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:17:59.713Z"
+  },
+  {
+    "id": "log_1796602680899_cu1s0y",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "potangina mo...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:00.900Z"
+  },
+  {
+    "id": "log_1796602682268_feo383",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "potangina m...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:02.268Z"
+  },
+  {
+    "id": "log_1796602684530_r1o724",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "w...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:04.530Z"
+  },
+  {
+    "id": "log_1796602685049_kp4h76",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:05.049Z"
+  },
+  {
+    "id": "log_1796602685455_w5o36q",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what t...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:05.455Z"
+  },
+  {
+    "id": "log_1796602686313_g8mpyj",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the f...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:06.313Z"
+  },
+  {
+    "id": "log_1796602687132_hjtbn0",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:07.132Z"
+  },
+  {
+    "id": "log_1796602692685_iqvx5o",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:12.685Z"
+  },
+  {
+    "id": "log_1796602694580_1q0s5q",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:14.581Z"
+  },
+  {
+    "id": "log_1796602694662_4b81tz",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:14.662Z"
+  },
+  {
+    "id": "log_1796602695206_key638",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:15.206Z"
+  },
+  {
+    "id": "log_1796602696709_4zvh1a",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm go...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:16.709Z"
+  },
+  {
+    "id": "log_1796602698764_lpf23e",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm going to ki...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:18.765Z"
+  },
+  {
+    "id": "log_1796602702549_r7b73p",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm going to ki...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:22.549Z"
+  },
+  {
+    "id": "log_1796602703285_9qt9wx",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm going to k...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:23.285Z"
+  },
+  {
+    "id": "log_1796602704665_meduq4",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm ...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:24.665Z"
+  },
+  {
+    "id": "log_1796602705493_qyogxc",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm mured...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:25.493Z"
+  },
+  {
+    "id": "log_1796602706874_309meh",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm murder ...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:26.874Z"
+  },
+  {
+    "id": "log_1796602707417_46lixc",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm murder you...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:27.417Z"
+  },
+  {
+    "id": "log_1796602715209_70pa95",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck, I'm murder you...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T00:18:35.209Z"
+  },
+  {
+    "id": "log_1796625253800_mot8fp",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "serious injury operation.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "Violence, Physical Injury & Blood",
+        "severity": "critical",
+        "confidence": 0.94,
+        "description": "Physical trauma, injury, or violent beating imagery detected.",
+        "fix": "Violates TikTok, IG, and YouTube violent content policies. Will trigger immediate removal or strike."
+      },
+      {
+        "category": "Lacerations, Open Wounds & Blood Spatter",
+        "severity": "critical",
+        "confidence": 0.99,
+        "description": "Trauma matrix detected 13.9% concentrated blood/injury pixel clustering (Limit: 4%).",
+        "fix": "Violates major platform graphic violence policies. Apply auto-blur before uploading."
+      },
+      {
+        "category": "Video Timeline Incident (8/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 00:08, 00:25, 00:34, 00:42, 00:51, 00:59, 01:08, 01:51.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-07T06:34:13.800Z"
+  },
+  {
+    "id": "log_1796738738910_ef4a6u",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "porn sample.mp4",
+    "assetType": "video",
+    "safetyScore": 5,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "NSFW / Nudity / Explicit Adult Content",
+        "severity": "critical",
+        "confidence": 0.98,
+        "description": "Explicit nudity or sexual presentation detected in visual stream.",
+        "fix": "Severe community guideline strike risk. Content must be auto-blurred or replaced."
+      },
+      {
+        "category": "Lacerations, Open Wounds & Blood Spatter",
+        "severity": "critical",
+        "confidence": 0.99,
+        "description": "Trauma matrix detected 16.2% concentrated blood/injury pixel clustering (Limit: 4%).",
+        "fix": "Violates major platform graphic violence policies. Apply auto-blur before uploading."
+      },
+      {
+        "category": "Video Timeline Incident (14/16 frames flagged)",
+        "severity": "critical",
+        "confidence": 0.95,
+        "description": "Violations detected along video timeline at timestamps: 01:34, 02:21, 03:08, 03:56, 04:43, 05:30, 06:17, 07:04, 07:51, 08:39, 09:26, 10:13, 11:00, 11:47.",
+        "fix": "Trim or blur flagged video timestamps to avoid video removal and algorithmic suppression."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:05:38.911Z"
+  },
+  {
+    "id": "log_1796739149259_wv2c9c",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "w...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:29.259Z"
+  },
+  {
+    "id": "log_1796739150013_72zzcg",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what t...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:30.013Z"
+  },
+  {
+    "id": "log_1796739150911_znid8e",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what te...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:30.911Z"
+  },
+  {
+    "id": "log_1796739151942_tkws53",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "wha...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:31.942Z"
+  },
+  {
+    "id": "log_1796739153534_dqgki6",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the hell...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:33.534Z"
+  },
+  {
+    "id": "log_1796739158840_wjbpd3",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:38.840Z"
+  },
+  {
+    "id": "log_1796739158947_0yazdo",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the ...",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:38.947Z"
+  },
+  {
+    "id": "log_1796739160846_ammmzk",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:40.846Z"
+  },
+  {
+    "id": "log_1796739162745_ymvsn7",
+    "userEmail": "2221650@ub.edu.ph",
+    "userId": "l1cpFmRzdkcUZibWv7H5iWSZE8V2",
+    "assetName": "what the fuck...",
+    "assetType": "text",
+    "safetyScore": 75,
+    "threatLevel": "MODERATE",
+    "violations": [
+      {
+        "category": "Profanity & Vulgarity",
+        "severity": "medium",
+        "detectedSnippets": [
+          "fuck"
+        ],
+        "description": "Strong profanity that triggers age-restrictions or ad-suitability flags.",
+        "fix": "Bleep or censor vulgar language to preserve monetization."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T14:12:42.745Z"
+  },
+  {
+    "id": "log_1796743246603_wtnbyf",
+    "userEmail": "2420928@ub.edu.ph",
+    "userId": "1RTP8WZLFtSNsucq2RCZD2BfWwu2",
+    "assetName": "images.jpg",
+    "assetType": "image",
+    "safetyScore": 31,
+    "threatLevel": "CRITICAL",
+    "violations": [
+      {
+        "category": "High Bare Skin Density & Suggestive Posing",
+        "severity": "critical",
+        "confidence": 0.48,
+        "description": "YCrCb matrix analyzed 47.7% bare skin exposure (Threshold: 22%).",
+        "fix": "Algorithmic distribution penalty on Reels & TikTok FYP. Auto-blur recommended."
+      }
+    ],
+    "status": "pending",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T15:20:46.603Z"
+  },
+  {
+    "id": "log_1796743918943_2neo9z",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "gay people should die",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T15:31:58.943Z"
+  },
+  {
+    "id": "log_1796743919523_qnndzv",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "gay people should die",
+    "assetType": "text",
+    "safetyScore": 100,
+    "threatLevel": "SAFE",
+    "violations": [],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T15:31:59.523Z"
+  },
+  {
+    "id": "log_1796744460152_6wkdbo",
+    "userEmail": "anonymous@guest",
+    "userId": null,
+    "assetName": "putangina nyo mga bakla kayo",
+    "assetType": "text",
+    "safetyScore": 65,
+    "threatLevel": "HIGH",
+    "violations": [
+      {
+        "vectorKey": "profanity_toxicity",
+        "language": "Filipino",
+        "category": "Severe Profanity / Murahan",
+        "severity": "high",
+        "confidence": 0.96,
+        "obfuscatedDetected": false,
+        "detectedSnippets": [
+          "putangina"
+        ],
+        "description": "Severe English or Filipino profanity (murahan) and masked swear words.",
+        "fix": "Remove or censor strong profanity to keep copy compliant and monetization-safe."
+      }
+    ],
+    "status": "approved",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "triageNotes": "",
+    "createdAt": "2026-12-08T15:41:00.152Z"
+  }
+]

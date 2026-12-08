@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#0b0c10] text-zinc-100 antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeFlight Admin · Operations &amp; Registry</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0c10'/%3E%3Cpath d='M32 10L50 18V32C50 43.5 41.8 52.6 32 56C22.2 52.6 14 43.5 14 32V18L32 10Z' fill='url(%23g)' fill-opacity='0.22' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M22 33L29 39L43 24' stroke='%23fbbf24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#1e2029',
+                            950: '#0b0c10',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome Pro / Free CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK (Compat v9) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    
+    <!-- Supabase JS Client v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0c10; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        .glass-panel { background: rgba(18, 19, 24, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(39, 39, 42, 0.7); }
+        .saas-card {
+            background: linear-gradient(180deg, rgba(22, 24, 32, 0.95) 0%, rgba(16, 18, 24, 0.98) 100%);
+            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col bg-[#0b0c10] text-zinc-100 font-sans selection:bg-zinc-800 selection:text-white" style="background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.08), transparent 70%); background-attachment: fixed;">
+
+    <!-- TOP GLOBAL ADMIN NAVIGATION -->
+    <header class="border-b border-zinc-800/80 bg-[#101218]/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Left: SafeFlight Admin Brand Logo & Portal Branding -->
+            <div class="flex items-center gap-3.5">
+                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500/25 via-orange-500/15 to-emerald-500/20 border border-amber-400/35 flex items-center justify-center shadow-lg shadow-amber-500/10 shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="sfAdminLogo" x1="4" y1="3" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fbbf24"/>
+                                <stop offset="55%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#34d399"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 3.5L30 8.8V17.6C30 25.1 24.7 31.1 18 33.2C11.3 31.1 6 25.1 6 17.6V8.8L18 3.5Z" fill="url(#sfAdminLogo)" fill-opacity="0.16" stroke="url(#sfAdminLogo)" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M11 19.2L16.2 14L19.1 16.9L25.5 11.2" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 22.8L16.8 25.6L24.5 18" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-bold text-base lg:text-lg tracking-tight text-zinc-50">SafeFlight Admin</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25 inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span>Operations</span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-tight mt-0.5">Authentication, Supabase Sync &amp; Content Registry</p>
+                </div>
+            </div>
+
+            <!-- Center: Navigation Tabs (Shown once authenticated as 2221650) -->
+            <div id="admin-header-tabs" class="hidden items-center p-1.5 rounded-xl bg-zinc-950/90 border border-zinc-800/90 text-xs sm:text-sm font-medium shadow-inner">
+                <button onclick="switchAdminTab('diagnostics')" id="tab-btn-diagnostics" class="admin-nav-btn px-4 py-2 rounded-lg text-zinc-100 bg-zinc-800 shadow-sm flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-database text-xs text-emerald-400"></i>
+                    <span>Supabase Hub</span>
+                </button>
+                <button onclick="switchAdminTab('logins')" id="tab-btn-logins" class="admin-nav-btn px-4 py-2 rounded-lg text-zinc-400 hover:text-zinc-200 flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-users-gear text-xs"></i>
+                    <span>Logins &amp; Users</span>
+                    <span id="badge-tab-users-count" class="ml-1 px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[11px] font-mono">0</span>
+                </button>
+            </div>
+
+            <!-- Right: Admin Status & Return Link -->
+            <div class="flex items-center gap-3">
+                <!-- Cloud Integrations (Firebase, Supabase & Hive Config Modal) - Only for 2221650 -->
+                <button id="btn-admin-cloud-services" onclick="toggleCloudModal(true)" class="hidden px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white border border-zinc-700/80 items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-cloud text-indigo-400 text-xs"></i>
+                    <span>Cloud Services</span>
+                </button>
+
+                <!-- Return to App Button -->
+                <a href="/" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white border border-zinc-700/80 flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xs text-zinc-400"></i>
+                    <span class="hidden sm:inline">Media Review</span>
+                </a>
+
+                <!-- Admin Auth Profile / Login Button -->
+                <div id="admin-auth-container">
+                    <button id="btn-admin-google-login" onclick="handleAdminGoogleLogin()" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-900 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span>Sign In</span>
+                    </button>
+
+                    <div id="admin-profile-badge" class="hidden flex items-center gap-2.5 p-1.5 pr-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs">
+                        <img id="admin-avatar" src="" alt="Admin" class="w-7 h-7 rounded-full border border-zinc-700 object-cover">
+                        <div class="flex flex-col text-left">
+                            <span id="admin-name" class="font-medium text-zinc-100 text-xs leading-tight truncate max-w-[120px]">Admin</span>
+                            <span class="text-[10px] font-mono text-amber-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                <span id="admin-role-label">Super Admin</span>
+                            </span>
+                        </div>
+                        <button onclick="handleAdminSignOut()" title="Sign out" class="ml-1 text-zinc-400 hover:text-red-400 p-1 text-xs">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN ADMIN WORKSPACE -->
+    <main class="max-w-screen-2xl mx-auto px-6 lg:px-10 py-8 flex-grow w-full space-y-7">
+
+        <!-- ==================================================================== -->
+        <!-- SECURITY ACCESS GATE (SHOWN WHEN NOT AUTHENTICATED AS 2221650)       -->
+        <!-- ==================================================================== -->
+        <div id="admin-gate-screen" class="min-h-[65vh] flex items-center justify-center py-12 px-4">
+            <div class="max-w-lg w-full bg-[#121318] border border-zinc-800/90 rounded-3xl p-10 text-center space-y-6 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-14 -right-14 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-14 -left-14 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- SafeFlight Admin Shield Emblem -->
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-emerald-500/15 border border-amber-500/30 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/10">
+                    <svg class="w-11 h-11" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M18 3.5L30 8.8V17.6C30 25.1 24.7 31.1 18 33.2C11.3 31.1 6 25.1 6 17.6V8.8L18 3.5Z" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M11 19.2L16.2 14L19.1 16.9L25.5 11.2" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 22.8L16.8 25.6L24.5 18" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-amber-500/10 text-amber-400 border border-amber-500/25">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span>SafeFlight Restricted Access Gate</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-zinc-100 tracking-tight" id="gate-title">Admin Authentication Required</h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed" id="gate-subtitle">
+                        Access to the SafeFlight content registry, user accounts, and cloud diagnostics is strictly limited to authorized administrators (<span class="text-amber-400 font-mono font-medium">2221650</span>).
+                    </p>
+                </div>
+
+                <!-- State: Unauthorized Alert (Shown if logged in with non-admin account) -->
+                <div id="gate-unauthorized-alert" class="hidden p-3.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs text-left space-y-1">
+                    <div class="flex items-center gap-2 font-semibold">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Unauthorized Account</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-300">
+                        Signed in as: <strong id="gate-current-email" class="text-white font-mono">user@example.com</strong>.<br>
+                        This account does not have administrator privileges. Only <span class="text-amber-400 font-mono font-semibold">2221650</span> can access this dashboard.
+                    </p>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="space-y-3 pt-2">
+                    <!-- Google Sign In Button -->
+                    <button id="btn-gate-login" onclick="handleAdminGoogleLogin()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-100 hover:bg-white text-zinc-900 font-semibold text-xs flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span>Sign In with Admin Account</span>
+                    </button>
+
+                    <!-- Switch Account / Sign Out Button (When signed in as non-admin) -->
+                    <button id="btn-gate-switch" onclick="handleAdminSignOut()" class="hidden w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-700 text-xs font-medium flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-zinc-400"></i>
+                        <span>Sign Out & Switch Account</span>
+                    </button>
+
+                    <!-- Return to User Home -->
+                    <a href="/" class="block w-full py-2 px-4 rounded-xl text-zinc-400 hover:text-zinc-200 text-xs font-medium transition-colors">
+                        ← Return to Media Review
+                    </a>
+                </div>
+
+                <div class="pt-4 border-t border-zinc-800/80 text-[11px] text-zinc-500 font-mono">
+                    Authorized Administrator ID: <span class="text-zinc-300">2221650</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================== -->
+        <!-- AUTHORIZED ADMIN WORKSPACE (ACTIVE ONLY FOR 2221650)                 -->
+        <!-- ==================================================================== -->
+        <div id="admin-authorized-workspace" class="hidden space-y-6">
+
+        <!-- ==================================================================== -->
+        <!-- KPI METRICS STRIP                                                    -->
+        <!-- ==================================================================== -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            
+            <!-- Metric 1: Pending Backlogs -->
+            <div class="saas-card p-5 rounded-2xl border border-zinc-800/90 border-t-2 border-t-amber-500/60 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs sm:text-sm font-medium text-zinc-400">Pending Review</span>
+                    <h3 id="stat-pending-backlogs" class="text-3xl font-bold font-mono text-amber-400 mt-1.5">0</h3>
+                    <p class="text-xs text-zinc-500 mt-1">Awaiting triage</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Metric 2: Total Scans Processed -->
+            <div class="saas-card p-5 rounded-2xl border border-zinc-800/90 border-t-2 border-t-zinc-600/60 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs sm:text-sm font-medium text-zinc-400">Total Scans</span>
+                    <h3 id="stat-total-scans" class="text-3xl font-bold font-mono text-zinc-100 mt-1.5">0</h3>
+                    <p class="text-xs text-zinc-500 mt-1">Images, videos &amp; text</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-zinc-300">
+                    <i class="fa-solid fa-layer-group text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Metric 3: Critical Threat Violations -->
+            <div class="saas-card p-5 rounded-2xl border border-zinc-800/90 border-t-2 border-t-red-500/60 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs sm:text-sm font-medium text-zinc-400">Critical Flags</span>
+                    <h3 id="stat-critical-flags" class="text-3xl font-bold font-mono text-red-400 mt-1.5">0</h3>
+                    <p class="text-xs text-zinc-500 mt-1">Zero-tolerance incidents</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+                    <i class="fa-solid fa-ban text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Metric 4: Compliance Rate -->
+            <div class="saas-card p-5 rounded-2xl border border-zinc-800/90 border-t-2 border-t-emerald-500/60 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs sm:text-sm font-medium text-zinc-400">Compliance Rate</span>
+                    <h3 id="stat-compliance-rate" class="text-3xl font-bold font-mono text-emerald-400 mt-1.5">100%</h3>
+                    <p class="text-xs text-zinc-500 mt-1">Assets compliant</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                    <i class="fa-solid fa-shield-check text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Metric 5: Authenticated Users -->
+            <div class="saas-card p-5 rounded-2xl border border-zinc-800/90 border-t-2 border-t-indigo-500/60 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs sm:text-sm font-medium text-zinc-400">Users &amp; Accounts</span>
+                    <h3 id="stat-unique-users" class="text-3xl font-bold font-mono text-indigo-400 mt-1.5">0</h3>
+                    <p class="text-xs text-zinc-500 mt-1">Gmail &amp; active sessions</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                    <i class="fa-solid fa-users text-lg"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 1: LOGINS & USER ACCOUNTS DIRECTORY                              -->
+        <!-- ==================================================================== -->
+        <section id="admin-view-logins" class="hidden space-y-6">
+            
+            <!-- User Management Header -->
+            <div class="saas-card p-6 rounded-2xl border border-zinc-800/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5.2 17.8L7.4 3.5C7.5 3.1 8 2.9 8.3 3.2L11.2 6.1L14.3 4.1C14.6 3.9 15 4 15.2 4.4L18.8 17.8L12.1 21.5C11.9 21.6 11.7 21.6 11.5 21.5L5.2 17.8Z" fill="#FFA000"/>
+                            <path d="M5.2 17.8L11.2 6.1L18.8 17.8L12.1 21.5C11.9 21.6 11.7 21.6 11.5 21.5L5.2 17.8Z" fill="#FFCA28"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-semibold text-zinc-100 flex items-center gap-2">
+                            <span>Authentication &amp; User Account Registry</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Manage Firebase Google logins, moderator privileges, and scan activity quotas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                    <button onclick="refreshUsersDirectory()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrows-rotate text-xs"></i>
+                        <span>Refresh Users</span>
+                    </button>
+                    <button onclick="openWhitelistModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center gap-2 shadow-sm transition-colors">
+                        <i class="fa-solid fa-user-shield text-xs"></i>
+                        <span>Domain &amp; Role Policies</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users Data Table -->
+            <div class="saas-card rounded-2xl border border-zinc-800/90 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-[13px] border-collapse">
+                        <thead>
+                            <tr class="bg-zinc-950/80 text-zinc-400 border-b border-zinc-800 font-medium">
+                                <th class="p-3.5 font-semibold">User / Profile</th>
+                                <th class="p-3.5 font-semibold">Auth Provider</th>
+                                <th class="p-3.5 font-semibold">Assigned Role</th>
+                                <th class="p-3.5 font-semibold">Account Status</th>
+                                <th class="p-3.5 font-semibold">Scans Triggered</th>
+                                <th class="p-3.5 font-semibold">Violations Intercepted</th>
+                                <th class="p-3.5 font-semibold">Last Login / Active</th>
+                                <th class="p-3.5 font-semibold text-right">Access Controls</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body" class="divide-y divide-zinc-800/60 font-normal">
+                            <!-- Populated dynamically -->
+                            <tr>
+                                <td colspan="8" class="p-10 text-center text-zinc-500">
+                                    <div class="flex flex-col items-center justify-center gap-2">
+                                        <i class="fa-solid fa-circle-notch fa-spin text-zinc-400 text-lg"></i>
+                                        <span>Loading user directory...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Live Login Stream -->
+            <div class="saas-card p-6 rounded-2xl border border-zinc-800/90 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-semibold text-zinc-200 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+                        <span>Real-Time Login Stream (Firebase Google Auth)</span>
+                    </h3>
+                    <span class="text-xs text-zinc-500">Last 50 sign-ins</span>
+                </div>
+                
+                <div id="login-stream-container" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                    <!-- Stream cards inserted dynamically -->
+                    <div class="p-4 rounded-xl bg-zinc-950/60 border border-zinc-800/80 text-xs sm:text-sm text-zinc-400 text-center">
+                        No login events recorded yet.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 2: SUPABASE HUB (DIAGNOSTICS + ALL MODERATED CONTENT LOGS)       -->
+        <!-- ==================================================================== -->
+        <section id="admin-view-diagnostics" class="space-y-7 animate-fade-up">
+            
+            <!-- Connection Status Card -->
+            <div class="saas-card p-6 rounded-2xl border border-zinc-800/90 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M13.5 3L5.5 13.5H12L10.5 21L18.5 10.5H12L13.5 3Z" fill="#3ECF8E"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-base font-semibold text-zinc-100">Supabase Cloud Database Diagnostics</h2>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-300">PostgreSQL REST</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Verify table connectivity and synchronize offline records with Supabase</p>
+                        </div>
+                    </div>
+                    <button onclick="testSupabaseConnection()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md shadow-emerald-500/15 transition-all active:scale-[0.99] shrink-0">
+                        <i class="fa-solid fa-plug text-xs"></i>
+                        <span>Test Supabase Connection</span>
+                    </button>
+                </div>
+
+                <!-- Parameters Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                    <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5">
+                        <span class="text-xs font-medium text-zinc-400">Supabase Project URL</span>
+                        <div id="diag-supabase-url" class="font-mono text-xs sm:text-[13px] text-zinc-200 truncate">Not Configured</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5">
+                        <span class="text-xs font-medium text-zinc-400">Table: <code class="text-emerald-400">moderation_logs</code></span>
+                        <div id="diag-table-logs" class="font-mono text-xs sm:text-[13px] text-zinc-400 break-words">Pending Check</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5">
+                        <span class="text-xs font-medium text-zinc-400">Table: <code class="text-indigo-400">user_logins</code></span>
+                        <div id="diag-table-users" class="font-mono text-xs sm:text-[13px] text-zinc-400 break-words">Pending Check</div>
+                    </div>
+                </div>
+
+                <!-- Actionable Diagnostics Banner -->
+                <div id="diag-alert-banner" class="hidden p-4 rounded-xl border text-xs sm:text-sm space-y-1"></div>
+
+                <!-- Sync Action Bar -->
+                <div class="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                    <span class="text-zinc-400">Keep local offline audit logs and Supabase cloud tables synchronized:</span>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="syncLocalToSupabase()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 flex items-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cloud-arrow-up text-xs text-amber-400"></i>
+                            <span>Push Local Backlogs to Supabase</span>
+                        </button>
+                        <button onclick="pullSupabaseToLocal()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 flex items-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cloud-arrow-down text-xs text-emerald-400"></i>
+                            <span>Pull Supabase into Local Storage</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Moderated Content Registry (Replaces Copyable SQL Code Spot) -->
+            <div class="space-y-5">
+                
+                <!-- Section Header & Filter Controls -->
+                <div class="saas-card p-5 lg:p-6 rounded-2xl border border-zinc-800/90 space-y-4">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 2.5L19.5 6.8V15.4L12 19.7L4.5 15.4V6.8L12 2.5Z" fill="#6366f1" fill-opacity="0.2" stroke="#818cf8" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="11.1" r="2.6" fill="#34d399"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-semibold text-zinc-100 flex items-center gap-2">
+                                    <span>Moderated Content Registry</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-700/80 text-[10px] font-mono text-zinc-400">Hive AI + Vision</span>
+                                </h3>
+                                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Every moderated image, video, and text submission with content type, safety percentage, date, and time</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Quick Actions -->
+                        <div class="flex items-center gap-2.5 self-stretch md:self-auto justify-end">
+                            <button onclick="refreshBacklogData()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-300 border border-zinc-700 flex items-center gap-2 transition-colors" title="Reload live from Supabase & server">
+                                <i id="backlog-refresh-icon" class="fa-solid fa-arrows-rotate text-xs"></i>
+                                <span class="hidden sm:inline">Refresh</span>
+                            </button>
+                            <button onclick="exportBacklogReport('csv')" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-300 border border-zinc-700 flex items-center gap-2 transition-colors">
+                                <i class="fa-solid fa-file-csv text-xs text-emerald-400"></i>
+                                <span>Export CSV</span>
+                            </button>
+                            <button onclick="exportBacklogReport('json')" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-300 border border-zinc-700 flex items-center gap-2 transition-colors">
+                                <i class="fa-solid fa-code text-xs text-indigo-400"></i>
+                                <span>JSON</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium pt-3 border-t border-zinc-800/80">
+                        <button onclick="setBacklogFilter('all')" id="filter-btn-all" class="backlog-filter-btn px-3.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-100 border border-zinc-700">
+                            <span>All Moderated Content</span>
+                            <span id="filter-count-all" class="ml-1 text-[11px] font-mono opacity-80">(0)</span>
+                        </button>
+                        <button onclick="setBacklogFilter('critical')" id="filter-btn-critical" class="backlog-filter-btn px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200">
+                            <span class="inline-block w-2 h-2 rounded-full bg-red-400 mr-1.5"></span>
+                            <span>Critical</span>
+                        </button>
+                        <button onclick="setBacklogFilter('warning')" id="filter-btn-warning" class="backlog-filter-btn px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200">
+                            <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
+                            <span>Warnings</span>
+                        </button>
+                        <button onclick="setBacklogFilter('safe')" id="filter-btn-safe" class="backlog-filter-btn px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200">
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span>
+                            <span>Safe / Compliant</span>
+                        </button>
+                    </div>
+
+                    <!-- Search & Batch Action Bar -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-zinc-800/80">
+                        <div class="relative w-full sm:w-96">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-zinc-500 text-xs pointer-events-none"></i>
+                            <input type="search" id="input-backlog-search" name="moderation_registry_search" autocomplete="off" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" oninput="debounceBacklogSearch()" placeholder="Search by content name, user email, or violation..." class="w-full pl-9 pr-9 py-2 bg-zinc-950 border border-zinc-700/80 rounded-xl text-xs sm:text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-500">
+                            <button type="button" id="btn-clear-search" onclick="clearBacklogSearch()" title="Clear search" class="hidden absolute right-3 top-2.5 text-zinc-500 hover:text-zinc-200 text-xs">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            <select id="select-asset-type" onchange="loadBacklogTable()" class="bg-zinc-950 border border-zinc-700 text-xs text-zinc-300 rounded-lg px-2.5 py-1.5 focus:outline-none">
+                                <option value="ALL">All Content Kinds</option>
+                                <option value="video">Video</option>
+                                <option value="image">Image</option>
+                                <option value="text">Text</option>
+                            </select>
+
+                            <!-- Batch Action Controls -->
+                            <div id="batch-action-bar" class="hidden items-center gap-1.5 bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-700">
+                                <span id="batch-selected-count" class="text-[11px] font-mono text-zinc-300 px-1.5 font-semibold">0 selected</span>
+                                <button onclick="executeBatchAction('approve')" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-xs font-medium flex items-center gap-1">
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                    <span>Approve</span>
+                                </button>
+                                <button onclick="executeBatchAction('reject')" class="px-2 py-1 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30 text-xs font-medium flex items-center gap-1">
+                                    <i class="fa-solid fa-ban text-[10px]"></i>
+                                    <span>Reject</span>
+                                </button>
+                                <button onclick="executeBatchAction('delete')" class="px-2 py-1 rounded bg-zinc-800 text-zinc-400 hover:text-red-300 text-xs font-medium">
+                                    <i class="fa-solid fa-trash-can text-[10px]"></i>
+                                </button>
+                            </div>
+
+                            <button onclick="purgeSafeLogs()" title="Purge 100% safe logs from local queue to free space" class="px-2.5 py-1.5 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 text-xs border border-zinc-800 flex items-center gap-1 transition-colors">
+                                <i class="fa-solid fa-broom text-[11px]"></i>
+                                <span class="hidden md:inline">Purge Safe</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderated Content Table -->
+                <div class="saas-card rounded-2xl border border-zinc-800/90 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-[13px] border-collapse">
+                            <thead>
+                                <tr class="bg-zinc-950/80 text-zinc-400 border-b border-zinc-800 font-medium">
+                                    <th class="p-3.5 w-9 text-center">
+                                        <input type="checkbox" id="checkbox-select-all" onchange="toggleSelectAllBacklogs(this.checked)" class="rounded bg-zinc-900 border-zinc-700 text-amber-500 focus:ring-0">
+                                    </th>
+                                    <th class="p-3.5 font-semibold">Content &amp; Kind</th>
+                                    <th class="p-3.5 font-semibold">Submitter (Gmail)</th>
+                                    <th class="p-3.5 font-semibold">Threat Level</th>
+                                    <th class="p-3.5 font-semibold">Safety %</th>
+                                    <th class="p-3.5 font-semibold">Detected Violations</th>
+                                    <th class="p-3.5 font-semibold">Status</th>
+                                    <th class="p-3.5 font-semibold">Date &amp; Time</th>
+                                    <th class="p-3.5 font-semibold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="backlog-table-body" class="divide-y divide-zinc-800/60 font-normal">
+                                <tr>
+                                    <td colspan="9" class="p-10 text-center text-zinc-500">
+                                        <div class="flex flex-col items-center justify-center gap-2">
+                                            <i class="fa-solid fa-circle-notch fa-spin text-zinc-400 text-lg"></i>
+                                            <span>Loading moderated content from Supabase &amp; server...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Footer Pagination / Status -->
+                    <div class="p-4 bg-zinc-950/50 border-t border-zinc-800 flex items-center justify-between text-xs sm:text-sm text-zinc-400">
+                        <div class="flex items-center gap-2.5">
+                            <span id="table-record-summary">Showing 0 of 0 moderated items</span>
+                            <span id="supabase-source-indicator" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-zinc-900 text-zinc-400 border border-zinc-800">
+                                Connecting...
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeBacklogPage(-1)" id="btn-page-prev" disabled class="px-3 py-1.5 rounded-lg bg-zinc-900 disabled:opacity-30 border border-zinc-800 hover:bg-zinc-800">Previous</button>
+                            <span id="table-page-num" class="font-mono text-zinc-300 px-1">1</span>
+                            <button onclick="changeBacklogPage(1)" id="btn-page-next" disabled class="px-3 py-1.5 rounded-lg bg-zinc-900 disabled:opacity-30 border border-zinc-800 hover:bg-zinc-800">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        </div><!-- /admin-authorized-workspace -->
+
+    </main>
+
+    <!-- ==================================================================== -->
+    <!-- SLIDE-OVER INSPECTION DRAWER (BACKLOG DETAIL)                        -->
+    <!-- ==================================================================== -->
+    <div id="drawer-backlog-inspect" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="closeInspectDrawer()"></div>
+
+        <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+            <div class="pointer-events-auto w-screen max-w-xl bg-[#121318] border-l border-zinc-800 flex flex-col shadow-2xl">
+                
+                <!-- Drawer Header -->
+                <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60">
+                    <div class="flex items-center gap-2.5">
+                        <div id="drawer-threat-icon" class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-zinc-100" id="drawer-asset-title">Asset Inspection</h3>
+                            <p class="text-[11px] font-mono text-zinc-400" id="drawer-log-id">log_id_12345</p>
+                        </div>
+                    </div>
+                    <button onclick="closeInspectDrawer()" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Drawer Content -->
+                <div class="p-6 overflow-y-auto space-y-6 flex-grow text-xs">
+                    
+                    <!-- Top Status Strip -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
+                            <span class="text-zinc-500 text-[11px] font-medium">Threat Level</span>
+                            <div id="drawer-threat-level" class="text-sm font-bold text-red-400 mt-1">CRITICAL</div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
+                            <span class="text-zinc-500 text-[11px] font-medium">Safety Score</span>
+                            <div id="drawer-safety-score" class="text-sm font-bold font-mono text-zinc-100 mt-1">31 / 100</div>
+                        </div>
+                    </div>
+
+                    <!-- Asset Metadata Details -->
+                    <div class="p-4 rounded-lg bg-zinc-950/80 border border-zinc-800 space-y-2">
+                        <h4 class="font-semibold text-zinc-300 text-xs uppercase tracking-wider">Asset Metadata</h4>
+                        <div class="grid grid-cols-2 gap-2 text-zinc-400 text-[11px]">
+                            <div>Submitter: <span id="drawer-user-email" class="text-zinc-200 font-mono block">user@gmail.com</span></div>
+                            <div>Asset Type: <span id="drawer-asset-type" class="text-zinc-200 font-mono uppercase block">video</span></div>
+                            <div>Recorded Date: <span id="drawer-created-at" class="text-zinc-200 font-mono block">2026-11-18 12:56</span></div>
+                            <div>Current Status: <span id="drawer-status-pill" class="text-amber-400 font-mono uppercase block">PENDING</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Violations Breakdown -->
+                    <div class="space-y-2">
+                        <h4 class="font-semibold text-zinc-300 text-xs uppercase tracking-wider">Detected Rule Violations & Triggers</h4>
+                        <div id="drawer-violations-list" class="space-y-2">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Triage Moderator Notes Input -->
+                    <div class="space-y-2 pt-2 border-t border-zinc-800">
+                        <label for="drawer-notes-input" class="font-semibold text-zinc-300 text-xs">Moderator Decision Rationale / Notes</label>
+                        <textarea id="drawer-notes-input" rows="3" placeholder="Explain the rationale for approval, rejection, or false-positive override..." class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-500"></textarea>
+                    </div>
+
+                </div>
+
+                <!-- Drawer Action Footer -->
+                <div class="p-4 border-t border-zinc-800 bg-zinc-950/90 flex items-center justify-between gap-2">
+                    <button onclick="deleteCurrentInspectedLog()" class="px-3 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-red-400 border border-zinc-800 text-xs font-medium flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Delete Entry</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateCurrentInspectedStatus('rejected')" class="px-3.5 py-2 rounded-md bg-red-600 hover:bg-red-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
+                            <i class="fa-solid fa-ban"></i>
+                            <span>Reject & Ban Asset</span>
+                        </button>
+                        <button onclick="updateCurrentInspectedStatus('approved')" class="px-3.5 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Approve / Override</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- ROLE & DOMAIN POLICY MODAL                                           -->
+    <!-- ==================================================================== -->
+    <div id="modal-role-policy" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
+        <div class="bg-[#121318] border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <h3 class="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+                    <i class="fa-solid fa-shield text-indigo-400"></i>
+                    <span>Access & Role Policy Controls</span>
+                </h3>
+                <button onclick="closeWhitelistModal()" class="text-zinc-400 hover:text-zinc-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-zinc-300 font-medium mb-1">Restricted Domain Whitelist</label>
+                    <input type="text" id="policy-domain-input" placeholder="e.g. ub.edu.ph, company.com (leave blank for open)" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2.5 text-zinc-200 text-xs focus:outline-none focus:border-zinc-500">
+                    <p class="text-[11px] text-zinc-500 mt-1">If specified, only users signing in with these domains can access SafeFlight review tools.</p>
+                </div>
+                <div>
+                    <label class="block text-zinc-300 font-medium mb-1">Default Role for New Logins</label>
+                    <select id="policy-default-role" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2.5 text-zinc-200 text-xs focus:outline-none">
+                        <option value="Regular User">Regular User (Standard Media &amp; Text Review)</option>
+                        <option value="Super Admin">Super Admin (Full Operations &amp; Registry Access)</option>
+                    </select>
+                    <p class="text-[11px] text-zinc-500 mt-1">Only two SafeFlight roles exist: <span class="text-amber-400 font-medium">Super Admin</span> (2221650) and <span class="text-zinc-300 font-medium">Regular User</span>.</p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-zinc-800 flex justify-end gap-2">
+                <button onclick="closeWhitelistModal()" class="px-3 py-1.5 rounded-md bg-zinc-900 text-zinc-400 hover:text-zinc-200 text-xs">Cancel</button>
+                <button onclick="savePolicySettings()" class="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Save Policy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLOUD SERVICES CONFIGURATION MODAL (Firebase, Supabase & Hive) -->
+    <div id="cloud-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#18181b] rounded-xl max-w-xl w-full p-5 border border-zinc-700 space-y-4 shadow-2xl my-8">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cloud text-indigo-400 text-sm"></i>
+                    <h4 class="text-sm font-semibold text-zinc-100">Cloud Services Configuration</h4>
+                </div>
+                <button onclick="toggleCloudModal(false)" class="text-zinc-400 hover:text-zinc-200 text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tab Switcher for Config -->
+            <div class="flex items-center gap-2 border-b border-zinc-800 pb-2 text-xs">
+                <button onclick="switchConfigTab('firebase')" id="btn-cfg-firebase" class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-200 font-medium">
+                    <i class="fa-brands fa-google text-indigo-400 mr-1"></i> Firebase (Gmail Auth)
+                </button>
+                <button onclick="switchConfigTab('supabase')" id="btn-cfg-supabase" class="px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200 font-medium">
+                    <i class="fa-solid fa-database text-emerald-400 mr-1"></i> Supabase (Audit Logs & Backlogs)
+                </button>
+                <button onclick="switchConfigTab('hive')" id="btn-cfg-hive" class="px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200 font-medium">
+                    <i class="fa-solid fa-key text-amber-400 mr-1"></i> Hive AI Key
+                </button>
+            </div>
+
+            <!-- TAB 1: Firebase Auth Config -->
+            <div id="cfg-tab-firebase" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-medium text-zinc-300 mb-1">Firebase Web App Config (JSON or Individual Keys)</label>
+                    <textarea id="input-firebase-json" rows="4" placeholder='Paste your Firebase config object here:
+{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-app.firebaseapp.com",
+  "projectId": "your-project-id",
+  "appId": "1:..."
+}' class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2.5 text-zinc-200 font-mono text-[11px] focus:border-zinc-500 focus:outline-none"></textarea>
+                </div>
+                <div class="p-2.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400 space-y-1">
+                    <p class="font-medium text-zinc-300">How to setup Google Sign-In:</p>
+                    <p>1. Go to <a href="https://console.firebase.google.com/" target="_blank" class="text-indigo-400 underline">Firebase Console</a> > Authentication > Sign-in method.</p>
+                    <p>2. Enable <strong>Google</strong> as a sign-in provider.</p>
+                    <p>3. Copy the web app configuration object and paste it above, or set in <code class="text-zinc-300">.env</code>.</p>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                    <button onclick="simulateAdminGoogleLogin()" class="text-[11px] text-indigo-400 hover:text-indigo-300 underline">
+                        Or test with sample Admin Gmail account (Demo Mode)
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 2: Supabase Config -->
+            <div id="cfg-tab-supabase" class="hidden space-y-3 text-xs">
+                <div>
+                    <label class="block font-medium text-zinc-300 mb-1">Supabase Project URL</label>
+                    <input type="text" id="input-supabase-url" name="cfg_supabase_endpoint" autocomplete="off" data-lpignore="true" placeholder="https://your-project.supabase.co" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-zinc-200 font-mono text-xs focus:border-zinc-500 focus:outline-none">
+                    <p class="text-[11px] text-zinc-500 mt-1">Found in <strong>Project Settings → Data API</strong> (any trailing <code>/rest/v1</code> is cleaned automatically).</p>
+                </div>
+                <div>
+                    <label class="block font-medium text-zinc-300 mb-1">Supabase Publishable / Anon Key</label>
+                    <input type="text" id="input-supabase-anon" name="cfg_supabase_token" autocomplete="off" data-lpignore="true" style="-webkit-text-security: disc;" placeholder="sb_publishable_... or eyJhbGciOiJIUzI1NiIsIn..." class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-zinc-200 font-mono text-xs focus:border-zinc-500 focus:outline-none">
+                    <p class="text-[11px] text-zinc-500 mt-1">Supports both <code>sb_publishable_...</code> (API Keys) and legacy <code>eyJ...</code> anon keys from the same project.</p>
+                </div>
+                <div class="p-2.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400">
+                    <p class="text-zinc-300 font-medium">Auto-sync with Supabase:</p>
+                    <p class="mt-0.5">Moderation events and backlogs are stored in table <code class="text-zinc-200">moderation_logs</code>, and user logins in <code class="text-zinc-200">user_logins</code>.</p>
+                </div>
+            </div>
+
+            <!-- TAB 3: Hive AI Config -->
+            <div id="cfg-tab-hive" class="hidden space-y-3 text-xs">
+                <div>
+                    <label class="block font-medium text-zinc-300 mb-1">Hive AI API Key / Token</label>
+                    <input type="text" id="input-hive-key" name="cfg_hive_token" autocomplete="off" data-lpignore="true" style="-webkit-text-security: disc;" placeholder="Paste Token xxxxxxxxxxxxx..." class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-zinc-200 font-mono text-xs focus:border-zinc-500 focus:outline-none">
+                </div>
+                <p class="text-zinc-400 text-[11px]">
+                    Token is proxied via the Node.js backend to bypass browser CORS policies.
+                </p>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+                <button onclick="toggleCloudModal(false)" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-300">
+                    Cancel
+                </button>
+                <button onclick="saveCloudConfig()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================================================================== -->
+    <!-- JAVASCRIPT ADMIN LOGIC                                               -->
+    <!-- ==================================================================== -->
+    <script>
+        // Global State
+        const adminState = {
+            currentTab: 'diagnostics',
+            backlogFilter: 'all',
+            searchQuery: '',
+            assetTypeFilter: 'ALL',
+            page: 1,
+            pageSize: 25,
+            backlogs: [],
+            selectedIds: new Set(),
+            currentInspectedItem: null,
+            users: [],
+            logins: [],
+            metrics: null,
+            firebaseConfig: JSON.parse(localStorage.getItem('moderation_firebase_cfg') || 'null'),
+            supabaseUrl: localStorage.getItem('moderation_supabase_url') || '',
+            supabaseAnonKey: localStorage.getItem('moderation_supabase_anon') || '',
+            supabaseClient: null,
+            adminUser: null
+        };
+
+        // Initialize Admin Portal
+        document.addEventListener('DOMContentLoaded', async () => {
+            initFirebaseAndSupabase();
+            await fetchClientConfig();
+        });
+
+        // 1. Fetch Dynamic Config from Server
+        async function fetchClientConfig() {
+            try {
+                const res = await fetch('/api/config/client');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.firebase && data.firebase.apiKey && !adminState.firebaseConfig) {
+                        adminState.firebaseConfig = data.firebase;
+                    }
+                    if (data.supabase && data.supabase.url && !adminState.supabaseUrl) {
+                        adminState.supabaseUrl = data.supabase.url;
+                        adminState.supabaseAnonKey = data.supabase.anonKey;
+                    }
+                    initFirebaseAndSupabase();
+                }
+            } catch (e) {
+                console.warn("Could not fetch server client config:", e.message);
+            }
+        }
+
+        // Check if an email has authorized admin privileges (2221650)
+        function isAuthorizedAdmin(email) {
+            if (!email) return false;
+            const clean = email.trim().toLowerCase();
+            return clean.startsWith('2221650@') || 
+                   clean === '2221650' ||
+                   clean === '2221650@ub.edu.ph' || 
+                   clean === '2221650@gmail.com';
+        }
+
+        function normalizeSupabaseUrl(raw) {
+            const cleaned = (raw || '').trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '');
+            if (!cleaned) return '';
+            try {
+                return new URL(cleaned).origin;
+            } catch (e) {
+                return cleaned;
+            }
+        }
+
+        function normalizeSupabaseKey(raw) {
+            return (raw || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+        }
+
+        // 2. Initialize Firebase & Supabase
+        function initFirebaseAndSupabase() {
+            // Firebase Auth
+            try {
+                if (window.firebase && adminState.firebaseConfig && adminState.firebaseConfig.apiKey) {
+                    if (!firebase.apps.length) {
+                        firebase.initializeApp(adminState.firebaseConfig);
+                    }
+                    firebase.auth().onAuthStateChanged((user) => {
+                        handleAdminAuthStateChanged(user);
+                    });
+                }
+            } catch (err) {
+                console.warn("Admin Firebase Init Error:", err.message);
+            }
+
+            // Supabase Client (normalize URL to origin so trailing /rest/v1 is stripped cleanly)
+            adminState.supabaseUrl = normalizeSupabaseUrl(adminState.supabaseUrl);
+            adminState.supabaseAnonKey = normalizeSupabaseKey(adminState.supabaseAnonKey);
+
+            try {
+                if (window.supabase && adminState.supabaseUrl && adminState.supabaseAnonKey) {
+                    adminState.supabaseClient = window.supabase.createClient(adminState.supabaseUrl, adminState.supabaseAnonKey);
+                    updateSupabaseSourceIndicator('Supabase Live Connected', 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20');
+                    const urlEl = document.getElementById('diag-supabase-url');
+                    if (urlEl) urlEl.textContent = adminState.supabaseUrl;
+                } else {
+                    adminState.supabaseClient = null;
+                    updateSupabaseSourceIndicator('Local Server Mode (Supabase Unconfigured)', 'bg-zinc-900 text-zinc-400 border-zinc-800');
+                    const urlEl = document.getElementById('diag-supabase-url');
+                    if (urlEl) urlEl.textContent = 'Not configured (using local /api/logs)';
+                }
+            } catch (err) {
+                console.warn("Admin Supabase Init Error:", err.message);
+            }
+        }
+
+        function updateSupabaseSourceIndicator(text, classNames) {
+            const el = document.getElementById('supabase-source-indicator');
+            if (el) {
+                el.textContent = text;
+                el.className = `px-2 py-0.5 rounded text-[10px] font-mono border ${classNames}`;
+            }
+        }
+
+        // 3. Tab Switching
+        function switchAdminTab(tabKey) {
+            adminState.currentTab = tabKey;
+            
+            // Buttons
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                btn.className = 'admin-nav-btn px-4 py-2 rounded-lg text-zinc-400 hover:text-zinc-200 flex items-center gap-2 transition-all';
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
+            if (activeBtn) {
+                activeBtn.className = 'admin-nav-btn px-4 py-2 rounded-lg text-zinc-100 bg-zinc-800 shadow-sm flex items-center gap-2 transition-all';
+            }
+
+            // Views
+            const loginsView = document.getElementById('admin-view-logins');
+            const diagView = document.getElementById('admin-view-diagnostics');
+            if (loginsView) loginsView.classList.toggle('hidden', tabKey !== 'logins');
+            if (diagView) diagView.classList.toggle('hidden', tabKey !== 'diagnostics');
+
+            if (tabKey === 'diagnostics') {
+                testSupabaseConnection();
+                loadBacklogTable();
+            } else if (tabKey === 'logins') {
+                loadUsersDirectory();
+            }
+        }
+
+        // 4. Admin Auth Gate & State Handler
+        function handleAdminAuthStateChanged(user) {
+            const gateScreen = document.getElementById('admin-gate-screen');
+            const authWorkspace = document.getElementById('admin-authorized-workspace');
+            const headerTabs = document.getElementById('admin-header-tabs');
+            const cloudBtn = document.getElementById('btn-admin-cloud-services');
+            const unauthorizedAlert = document.getElementById('gate-unauthorized-alert');
+            const currentEmailEl = document.getElementById('gate-current-email');
+            const gateLoginBtn = document.getElementById('btn-gate-login');
+            const gateSwitchBtn = document.getElementById('btn-gate-switch');
+            const loginBtn = document.getElementById('btn-admin-google-login');
+            const profileBadge = document.getElementById('admin-profile-badge');
+            const avatar = document.getElementById('admin-avatar');
+            const nameEl = document.getElementById('admin-name');
+            const roleEl = document.getElementById('admin-role-label');
+
+            if (user && isAuthorizedAdmin(user.email)) {
+                // Authorized Admin 2221650
+                adminState.adminUser = {
+                    uid: user.uid,
+                    displayName: user.displayName || user.email.split('@')[0],
+                    email: user.email,
+                    photoURL: user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.email)}&background=f59e0b&color=000`
+                };
+                if (avatar) avatar.src = adminState.adminUser.photoURL;
+                if (nameEl) nameEl.textContent = adminState.adminUser.displayName;
+                if (roleEl) roleEl.textContent = 'Super Admin (2221650)';
+                if (loginBtn) loginBtn.classList.add('hidden');
+                if (profileBadge) profileBadge.classList.remove('hidden');
+
+                // Unlock Workspace & Tabs
+                if (gateScreen) gateScreen.classList.add('hidden');
+                if (authWorkspace) authWorkspace.classList.remove('hidden');
+                if (headerTabs) {
+                    headerTabs.classList.remove('hidden');
+                    headerTabs.classList.add('md:flex');
+                }
+                if (cloudBtn) {
+                    cloudBtn.classList.remove('hidden');
+                    cloudBtn.classList.add('flex');
+                }
+
+                recordAdminLogin(adminState.adminUser);
+
+                // Load live admin data
+                refreshMetrics();
+                testSupabaseConnection();
+                loadBacklogTable();
+                loadUsersDirectory();
+            } else if (user) {
+                // Signed in, but NOT 2221650 (Unauthorized)
+                adminState.adminUser = null;
+                if (gateScreen) gateScreen.classList.remove('hidden');
+                if (authWorkspace) authWorkspace.classList.add('hidden');
+                if (headerTabs) {
+                    headerTabs.classList.add('hidden');
+                    headerTabs.classList.remove('md:flex');
+                }
+                if (cloudBtn) {
+                    cloudBtn.classList.add('hidden');
+                    cloudBtn.classList.remove('flex');
+                }
+
+                if (unauthorizedAlert) unauthorizedAlert.classList.remove('hidden');
+                if (currentEmailEl) currentEmailEl.textContent = user.email;
+                if (gateLoginBtn) gateLoginBtn.classList.add('hidden');
+                if (gateSwitchBtn) gateSwitchBtn.classList.remove('hidden');
+
+                if (loginBtn) loginBtn.classList.add('hidden');
+                if (profileBadge) profileBadge.classList.add('hidden');
+            } else {
+                // Not signed in at all
+                adminState.adminUser = null;
+                if (gateScreen) gateScreen.classList.remove('hidden');
+                if (authWorkspace) authWorkspace.classList.add('hidden');
+                if (headerTabs) {
+                    headerTabs.classList.add('hidden');
+                    headerTabs.classList.remove('md:flex');
+                }
+                if (cloudBtn) {
+                    cloudBtn.classList.add('hidden');
+                    cloudBtn.classList.remove('flex');
+                }
+
+                if (unauthorizedAlert) unauthorizedAlert.classList.add('hidden');
+                if (gateLoginBtn) gateLoginBtn.classList.remove('hidden');
+                if (gateSwitchBtn) gateSwitchBtn.classList.add('hidden');
+
+                if (loginBtn) loginBtn.classList.remove('hidden');
+                if (profileBadge) profileBadge.classList.add('hidden');
+            }
+        }
+
+        async function handleAdminGoogleLogin() {
+            if (!window.firebase || !firebase.apps.length) {
+                showToast("Please ensure Firebase is configured in Cloud Services", "error");
+                return;
+            }
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                showToast("Opening Google Sign-In...", "info");
+                await firebase.auth().signInWithPopup(provider);
+                showToast("Authentication completed", "info");
+            } catch (err) {
+                showToast("Auth failed: " + err.message, "error");
+            }
+        }
+
+        async function handleAdminSignOut() {
+            if (window.firebase && firebase.apps.length) {
+                await firebase.auth().signOut();
+            }
+            adminState.adminUser = null;
+            handleAdminAuthStateChanged(null);
+            showToast("Admin signed out");
+        }
+
+        async function recordAdminLogin(user) {
+            try {
+                await fetch('/api/admin/logins', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: user.uid,
+                        userEmail: user.email,
+                        displayName: user.displayName,
+                        photoURL: user.photoURL,
+                        provider: 'google.com'
+                    })
+                });
+            } catch (e) {}
+        }
+
+        // 5. Fetch KPIs & Metrics
+        async function refreshMetrics() {
+            try {
+                const res = await fetch('/api/admin/metrics');
+                if (res.ok) {
+                    const m = await res.json();
+                    adminState.metrics = m;
+                    document.getElementById('stat-pending-backlogs').textContent = m.pendingBacklogs || 0;
+                    document.getElementById('stat-total-scans').textContent = m.totalScans || 0;
+                    document.getElementById('stat-critical-flags').textContent = m.criticalCount || 0;
+                    document.getElementById('stat-compliance-rate').textContent = (m.complianceRate || 100) + '%';
+                    document.getElementById('stat-unique-users').textContent = m.uniqueUsers || 0;
+                    
+                    const pendingTabBadge = document.getElementById('badge-tab-pending-count');
+                    if (pendingTabBadge) pendingTabBadge.textContent = m.pendingBacklogs || 0;
+                    const usersTabBadge = document.getElementById('badge-tab-users-count');
+                    if (usersTabBadge) usersTabBadge.textContent = m.uniqueUsers || 0;
+                    const filterPending = document.getElementById('filter-count-pending');
+                    if (filterPending) filterPending.textContent = `(${m.pendingBacklogs || 0})`;
+                    const filterAll = document.getElementById('filter-count-all');
+                    if (filterAll) filterAll.textContent = `(${m.totalScans || 0})`;
+                }
+            } catch (e) {
+                console.warn("Could not fetch metrics:", e.message);
+            }
+        }
+
+        // 6. Moderated Content Filter Management
+        function setBacklogFilter(filter) {
+            adminState.backlogFilter = filter;
+            adminState.page = 1;
+            
+            document.querySelectorAll('.backlog-filter-btn').forEach(btn => {
+                btn.className = 'backlog-filter-btn px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200';
+            });
+            const activeBtn = document.getElementById(`filter-btn-${filter}`);
+            if (activeBtn) {
+                if (filter === 'critical') {
+                    activeBtn.className = 'backlog-filter-btn px-3.5 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30';
+                } else if (filter === 'warning') {
+                    activeBtn.className = 'backlog-filter-btn px-3.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                } else if (filter === 'safe') {
+                    activeBtn.className = 'backlog-filter-btn px-3.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                } else {
+                    activeBtn.className = 'backlog-filter-btn px-3.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-100 border border-zinc-700';
+                }
+            }
+
+            loadBacklogTable();
+        }
+
+        let searchDebounceTimer = null;
+        function debounceBacklogSearch() {
+            const inputEl = document.getElementById('input-backlog-search');
+            const val = inputEl ? inputEl.value.trim() : '';
+            const clearBtn = document.getElementById('btn-clear-search');
+            if (clearBtn) clearBtn.classList.toggle('hidden', val.length === 0);
+
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                adminState.searchQuery = val;
+                adminState.page = 1;
+                loadBacklogTable();
+            }, 300);
+        }
+
+        function clearBacklogSearch() {
+            const inputEl = document.getElementById('input-backlog-search');
+            const clearBtn = document.getElementById('btn-clear-search');
+            if (inputEl) inputEl.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            adminState.searchQuery = '';
+            adminState.page = 1;
+            loadBacklogTable();
+        }
+
+        function normalizeThreatBucket(threatLevel, safetyScore) {
+            const t = String(threatLevel || '').trim().toUpperCase();
+            if (t === 'CRITICAL' || t === 'FLAGGED' || t === 'HIGH') return 'CRITICAL';
+            if (t === 'WARNING' || t === 'MODERATE') return 'WARNING';
+            if (t === 'COMPLIANT' || t === 'SAFE' || t === 'PASS' || t === 'CLEAN') return 'COMPLIANT';
+            const score = Number(safetyScore);
+            if (Number.isFinite(score)) {
+                if (score < 50) return 'CRITICAL';
+                if (score < 80) return 'WARNING';
+            }
+            return 'COMPLIANT';
+        }
+
+        function resolveItemStatus(item) {
+            if (item && item.status) return String(item.status).trim().toLowerCase();
+            const bucket = normalizeThreatBucket(item?.threatLevel, item?.safetyScore);
+            return (bucket === 'CRITICAL' || bucket === 'WARNING') ? 'pending' : 'approved';
+        }
+
+        // 7. Load Moderated Content Table (Merges Supabase + Local Server Records)
+        async function loadBacklogTable() {
+            const tbody = document.getElementById('backlog-table-body');
+            const assetType = document.getElementById('select-asset-type').value;
+            adminState.assetTypeFilter = assetType;
+
+            // Ensure browser autofill never leaks a saved URL into search input
+            const searchInputEl = document.getElementById('input-backlog-search');
+            if (searchInputEl && searchInputEl.hasAttribute('readonly') && searchInputEl.value) {
+                searchInputEl.value = '';
+                adminState.searchQuery = '';
+            }
+
+            let cloudRecords = [];
+            let localRecords = [];
+            let cloudReachable = false;
+
+            // A. Try loading directly from Supabase if active
+            if (adminState.supabaseClient) {
+                try {
+                    const { data, error } = await adminState.supabaseClient
+                        .from('moderation_logs')
+                        .select('*')
+                        .order('created_at', { ascending: false })
+                        .limit(500);
+
+                    if (!error && Array.isArray(data)) {
+                        cloudReachable = true;
+                        cloudRecords = data.map(d => ({
+                            id: String(d.id),
+                            userEmail: d.user_email,
+                            userId: d.user_id,
+                            assetName: d.asset_name,
+                            assetType: d.asset_type,
+                            safetyScore: d.safety_score,
+                            threatLevel: d.threat_level,
+                            violations: d.violations || [],
+                            status: d.status || null,
+                            reviewedBy: d.reviewed_by,
+                            reviewedAt: d.reviewed_at,
+                            triageNotes: d.triage_notes,
+                            createdAt: d.created_at
+                        }));
+                        updateSupabaseSourceIndicator('Supabase Live Connected', 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20');
+                    } else if (error) {
+                        console.warn("Supabase direct query notice:", error.message);
+                    }
+                } catch (e) {
+                    console.warn("Supabase query failed, using server fallback:", e.message);
+                }
+            }
+
+            // B. Try server-side Supabase pull once if direct browser query failed
+            if (!cloudReachable && adminState.supabaseUrl && adminState.supabaseAnonKey && !adminState._attemptedServerPull) {
+                adminState._attemptedServerPull = true;
+                try {
+                    const pullRes = await fetch('/api/admin/supabase/pull', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            supabaseUrl: adminState.supabaseUrl,
+                            supabaseAnonKey: adminState.supabaseAnonKey
+                        })
+                    });
+                    if (pullRes.ok) {
+                        const pullJson = await pullRes.json();
+                        if (pullJson.success) {
+                            updateSupabaseSourceIndicator('Supabase Synced (Server Proxy)', 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20');
+                        } else {
+                            updateSupabaseSourceIndicator('Local Cache (Supabase Offline)', 'bg-amber-500/10 text-amber-400 border-amber-500/20');
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // C. Always fetch local server records so nothing disappears when Supabase is empty or filtered
+            try {
+                const res = await fetch('/api/logs?limit=500');
+                if (res.ok) {
+                    const json = await res.json();
+                    localRecords = json.logs || [];
+                }
+            } catch (e) {
+                console.error("Local backlog fetch failed:", e);
+            }
+
+            // Merge local + cloud by ID (cloud wins for matching IDs, local items preserved)
+            const mergedMap = new Map();
+            localRecords.forEach(item => { if (item && item.id) mergedMap.set(String(item.id), item); });
+            cloudRecords.forEach(item => { if (item && item.id) mergedMap.set(String(item.id), item); });
+
+            let records = Array.from(mergedMap.values()).sort(
+                (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+            );
+
+            // Apply filter pills consistently across normalized threat buckets
+            if (adminState.backlogFilter === 'critical') {
+                records = records.filter(r => normalizeThreatBucket(r.threatLevel, r.safetyScore) === 'CRITICAL');
+            } else if (adminState.backlogFilter === 'warning') {
+                records = records.filter(r => normalizeThreatBucket(r.threatLevel, r.safetyScore) === 'WARNING');
+            } else if (adminState.backlogFilter === 'safe') {
+                records = records.filter(r => normalizeThreatBucket(r.threatLevel, r.safetyScore) === 'COMPLIANT');
+            }
+
+            // Apply content kind filter
+            if (assetType !== 'ALL') {
+                records = records.filter(r => (r.assetType || 'image').toLowerCase() === assetType.toLowerCase());
+            }
+
+            // Apply search filter
+            if (adminState.searchQuery) {
+                const q = adminState.searchQuery.toLowerCase();
+                records = records.filter(r =>
+                    (r.assetName || '').toLowerCase().includes(q) ||
+                    (r.userEmail || '').toLowerCase().includes(q) ||
+                    (r.violations || []).some(v => (v.category || '').toLowerCase().includes(q) || (v.description || '').toLowerCase().includes(q))
+                );
+            }
+
+            adminState.backlogs = records;
+
+            // Render Table
+            renderBacklogRows(records);
+        }
+
+        function renderBacklogRows(records) {
+            const tbody = document.getElementById('backlog-table-body');
+            
+            if (!records || records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="p-8 text-center text-zinc-500">
+                            <div class="flex flex-col items-center justify-center gap-2">
+                                <i class="fa-solid fa-inbox text-2xl text-zinc-600"></i>
+                                <span class="font-medium text-zinc-400">No moderated content matches this filter</span>
+                                <span class="text-xs text-zinc-500">Try changing filter tab or searching for another term</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('table-record-summary').textContent = `Showing 0 of 0 moderated items`;
+                document.getElementById('btn-page-prev').disabled = true;
+                document.getElementById('btn-page-next').disabled = true;
+                return;
+            }
+
+            // Pagination slice
+            const total = records.length;
+            const startIdx = (adminState.page - 1) * adminState.pageSize;
+            const endIdx = Math.min(startIdx + adminState.pageSize, total);
+            const pageRecords = records.slice(startIdx, endIdx);
+
+            document.getElementById('table-record-summary').textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} moderated items`;
+            document.getElementById('table-page-num').textContent = adminState.page;
+            document.getElementById('btn-page-prev').disabled = adminState.page <= 1;
+            document.getElementById('btn-page-next').disabled = endIdx >= total;
+
+            tbody.innerHTML = pageRecords.map(item => {
+                const threat = normalizeThreatBucket(item.threatLevel, item.safetyScore);
+                const status = resolveItemStatus(item);
+                const isSelected = adminState.selectedIds.has(item.id);
+
+                let threatBadge = '<span class="px-2 py-0.5 rounded font-mono text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">SAFE</span>';
+                if (threat === 'CRITICAL') {
+                    threatBadge = '<span class="px-2 py-0.5 rounded font-mono text-[10px] bg-red-500/10 text-red-400 border border-red-500/20 font-medium">CRITICAL</span>';
+                } else if (threat === 'WARNING') {
+                    threatBadge = '<span class="px-2 py-0.5 rounded font-mono text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">WARNING</span>';
+                }
+
+                let statusBadge = '<span class="px-2 py-0.5 rounded-full font-mono text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20">Pending Review</span>';
+                if (status === 'approved') {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full font-mono text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Approved</span>';
+                } else if (status === 'rejected') {
+                    statusBadge = '<span class="px-2 py-0.5 rounded-full font-mono text-[10px] bg-rose-500/10 text-rose-400 border border-rose-500/20">Rejected / Banned</span>';
+                }
+
+                const safetyPct = item.safetyScore !== undefined && item.safetyScore !== null ? Number(item.safetyScore) : 100;
+                const scoreColor = safetyPct < 60 ? 'text-red-400' : (safetyPct < 85 ? 'text-amber-400' : 'text-emerald-400');
+                const barColor = safetyPct < 60 ? 'bg-red-500' : (safetyPct < 85 ? 'bg-amber-500' : 'bg-emerald-500');
+
+                const kindRaw = (item.assetType || 'image').toLowerCase();
+                let kindLabel = 'Image';
+                let kindBadgeClass = 'bg-zinc-900 text-zinc-300 border-zinc-700';
+                let assetIcon = 'fa-solid fa-image text-zinc-400';
+                if (kindRaw === 'video') {
+                    kindLabel = 'Video';
+                    kindBadgeClass = 'bg-purple-500/10 text-purple-300 border-purple-500/20';
+                    assetIcon = 'fa-solid fa-film text-purple-400';
+                } else if (kindRaw === 'text') {
+                    kindLabel = 'Text';
+                    kindBadgeClass = 'bg-blue-500/10 text-blue-300 border-blue-500/20';
+                    assetIcon = 'fa-solid fa-align-left text-blue-400';
+                }
+
+                // Violations pill preview
+                const violationsList = item.violations || [];
+                let violationsHtml = '<span class="text-zinc-500 text-[11px]">None</span>';
+                if (violationsList.length > 0) {
+                    violationsHtml = violationsList.slice(0, 2).map(v => 
+                        `<span class="inline-block px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] mr-1 truncate max-w-[150px]">${escapeHtml(v.category || 'Violation')}</span>`
+                    ).join('');
+                    if (violationsList.length > 2) {
+                        violationsHtml += `<span class="text-zinc-500 text-[10px] font-mono">+${violationsList.length - 2} more</span>`;
+                    }
+                }
+
+                // Separate explicit Date and Time display
+                const dateObj = new Date(item.createdAt || Date.now());
+                const dateOnly = dateObj.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                const timeOnly = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+                return `
+                    <tr class="hover:bg-zinc-900/40 transition-colors ${isSelected ? 'bg-amber-500/5' : ''}">
+                        <td class="p-3 text-center">
+                            <input type="checkbox" onchange="toggleSelectLog('${item.id}', this.checked)" ${isSelected ? 'checked' : ''} class="rounded bg-zinc-900 border-zinc-700 text-amber-500 focus:ring-0">
+                        </td>
+                        <td class="p-3 max-w-[220px]">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-7 h-7 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                                    <i class="${assetIcon} text-xs"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="font-medium text-zinc-200 block truncate" title="${escapeHtml(item.assetName)}">${escapeHtml(item.assetName)}</span>
+                                    <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded border text-[10px] font-mono ${kindBadgeClass}">${kindLabel}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-3 max-w-[160px]">
+                            <span class="font-mono text-zinc-300 block truncate" title="${escapeHtml(item.userEmail)}">${escapeHtml(item.userEmail || 'guest@anonymous')}</span>
+                        </td>
+                        <td class="p-3">${threatBadge}</td>
+                        <td class="p-3 min-w-[100px]">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-bold ${scoreColor}">${safetyPct}%</span>
+                                <div class="w-14 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                                    <div class="h-full ${barColor} rounded-full" style="width: ${Math.max(0, Math.min(100, safetyPct))}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-3 max-w-[220px]">${violationsHtml}</td>
+                        <td class="p-3">${statusBadge}</td>
+                        <td class="p-3 font-mono whitespace-nowrap">
+                            <div class="text-zinc-200 text-[11px]">${dateOnly}</div>
+                            <div class="text-zinc-500 text-[10px]">${timeOnly}</div>
+                        </td>
+                        <td class="p-3 text-right">
+                            <div class="flex items-center justify-end gap-1.5">
+                                <button onclick="openInspectDrawer('${item.id}')" title="Inspect Full Report" class="p-1.5 rounded hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200">
+                                    <i class="fa-solid fa-eye text-xs"></i>
+                                </button>
+                                <button onclick="quickUpdateStatus('${item.id}', 'approved')" title="Quick Approve" class="p-1.5 rounded hover:bg-emerald-500/20 text-zinc-400 hover:text-emerald-400">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </button>
+                                <button onclick="quickUpdateStatus('${item.id}', 'rejected')" title="Quick Reject / Ban" class="p-1.5 rounded hover:bg-red-500/20 text-zinc-400 hover:text-red-400">
+                                    <i class="fa-solid fa-ban text-xs"></i>
+                                </button>
+                                <button onclick="quickDeleteLog('${item.id}')" title="Delete Log Entry" class="p-1.5 rounded hover:bg-zinc-800 text-zinc-400 hover:text-red-400">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function changeBacklogPage(delta) {
+            adminState.page = Math.max(1, adminState.page + delta);
+            renderBacklogRows(adminState.backlogs);
+        }
+
+        async function mutateSupabaseViaServer(payload) {
+            if (!adminState.supabaseUrl || !adminState.supabaseAnonKey) return;
+            try {
+                await fetch('/api/admin/supabase/mutate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        supabaseUrl: adminState.supabaseUrl,
+                        supabaseAnonKey: adminState.supabaseAnonKey,
+                        ...payload
+                    })
+                });
+            } catch (e) {
+                console.warn("Server Supabase mutate notice:", e.message);
+            }
+        }
+
+        // 8. Single Backlog Actions
+        async function quickUpdateStatus(logId, newStatus) {
+            const reviewer = adminState.adminUser ? adminState.adminUser.email : 'Moderator';
+            
+            // 1. Cloud sync via server proxy (avoids browser CORS issues)
+            await mutateSupabaseViaServer({ action: 'status', id: logId, status: newStatus, reviewedBy: reviewer });
+
+            // 2. Local Server
+            try {
+                await fetch('/api/logs/status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: logId, status: newStatus, reviewedBy: reviewer })
+                });
+            } catch (e) {}
+
+            showToast(`Item ${newStatus === 'approved' ? 'approved & cleared' : 'rejected & banned'}`, "success");
+            await refreshMetrics();
+            await loadBacklogTable();
+        }
+
+        async function quickDeleteLog(logId) {
+            if (!confirm("Are you sure you want to delete this backlog entry permanently?")) return;
+
+            // 1. Cloud sync via server proxy
+            await mutateSupabaseViaServer({ action: 'delete', id: logId });
+
+            // 2. Local Server
+            try {
+                await fetch(`/api/logs/${logId}`, { method: 'DELETE' });
+            } catch (e) {}
+
+            showToast("Log entry deleted", "info");
+            await refreshMetrics();
+            await loadBacklogTable();
+        }
+
+        // 9. Batch Actions
+        function toggleSelectAllBacklogs(checked) {
+            if (checked) {
+                adminState.backlogs.forEach(b => adminState.selectedIds.add(b.id));
+            } else {
+                adminState.selectedIds.clear();
+            }
+            updateBatchActionBar();
+            renderBacklogRows(adminState.backlogs);
+        }
+
+        function toggleSelectLog(id, checked) {
+            if (checked) {
+                adminState.selectedIds.add(id);
+            } else {
+                adminState.selectedIds.delete(id);
+            }
+            updateBatchActionBar();
+            renderBacklogRows(adminState.backlogs);
+        }
+
+        function updateBatchActionBar() {
+            const bar = document.getElementById('batch-action-bar');
+            const countEl = document.getElementById('batch-selected-count');
+            const count = adminState.selectedIds.size;
+            if (count > 0) {
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+                countEl.textContent = `${count} selected`;
+            } else {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+            }
+        }
+
+        async function executeBatchAction(action) {
+            const ids = Array.from(adminState.selectedIds);
+            if (ids.length === 0) return;
+
+            if (action === 'delete' && !confirm(`Delete ${ids.length} selected entries permanently?`)) return;
+
+            // 1. Supabase batch operation via server proxy
+            if (action === 'delete') {
+                await mutateSupabaseViaServer({ action: 'batch_delete', ids });
+            } else if (action === 'approve' || action === 'reject') {
+                const newStatus = action === 'approve' ? 'approved' : 'rejected';
+                await mutateSupabaseViaServer({
+                    action: 'batch_status',
+                    ids,
+                    status: newStatus,
+                    reviewedBy: adminState.adminUser?.email || 'Admin'
+                });
+            }
+
+            // 2. Server batch action
+            try {
+                await fetch('/api/admin/logs/batch-action', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action,
+                        ids,
+                        reviewedBy: adminState.adminUser?.email || 'Admin'
+                    })
+                });
+            } catch (e) {}
+
+            adminState.selectedIds.clear();
+            updateBatchActionBar();
+            showToast(`Batch ${action} completed successfully`, "success");
+            await refreshMetrics();
+            await loadBacklogTable();
+        }
+
+        async function purgeSafeLogs() {
+            if (!confirm("Purge compliant (100% safe) logs to save database storage?")) return;
+            try {
+                const res = await fetch('/api/admin/logs/batch-action', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'purge_safe' })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    showToast(`Purged ${data.affectedCount} safe logs`, "info");
+                    await refreshMetrics();
+                    await loadBacklogTable();
+                }
+            } catch (e) {
+                showToast("Purge failed: " + e.message, "error");
+            }
+        }
+
+        // 10. Drawer Inspector
+        function openInspectDrawer(logId) {
+            const item = adminState.backlogs.find(b => b.id === logId);
+            if (!item) return;
+
+            adminState.currentInspectedItem = item;
+
+            document.getElementById('drawer-asset-title').textContent = item.assetName;
+            document.getElementById('drawer-log-id').textContent = item.id;
+            document.getElementById('drawer-threat-level').textContent = (item.threatLevel || 'COMPLIANT').toUpperCase();
+            document.getElementById('drawer-safety-score').textContent = `${item.safetyScore ?? '--'} / 100`;
+            document.getElementById('drawer-user-email').textContent = item.userEmail || 'guest@anonymous';
+            document.getElementById('drawer-asset-type').textContent = item.assetType || 'image';
+            document.getElementById('drawer-created-at').textContent = new Date(item.createdAt || Date.now()).toLocaleString();
+            document.getElementById('drawer-status-pill').textContent = (item.status || 'PENDING').toUpperCase();
+            document.getElementById('drawer-notes-input').value = item.triageNotes || '';
+
+            // Violations render
+            const violationsContainer = document.getElementById('drawer-violations-list');
+            const list = item.violations || [];
+            if (list.length === 0) {
+                violationsContainer.innerHTML = `
+                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
+                        No policy violations detected. Content is marked fully compliant.
+                    </div>
+                `;
+            } else {
+                violationsContainer.innerHTML = list.map(v => `
+                    <div class="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-zinc-200 text-xs">${escapeHtml(v.category || 'Violation')}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-red-500/10 text-red-400 uppercase">${escapeHtml(v.severity || 'high')}</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 leading-relaxed">${escapeHtml(v.description || 'No detailed description provided.')}</p>
+                        ${v.fix ? `<div class="pt-1 text-[10px] text-zinc-500"><span class="font-medium text-zinc-400">Policy Directive:</span> ${escapeHtml(v.fix)}</div>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('drawer-backlog-inspect').classList.remove('hidden');
+        }
+
+        function closeInspectDrawer() {
+            document.getElementById('drawer-backlog-inspect').classList.add('hidden');
+            adminState.currentInspectedItem = null;
+        }
+
+        async function updateCurrentInspectedStatus(newStatus) {
+            if (!adminState.currentInspectedItem) return;
+            const logId = adminState.currentInspectedItem.id;
+            const notes = document.getElementById('drawer-notes-input').value.trim();
+            const reviewer = adminState.adminUser?.email || 'Super Admin';
+
+            // 1. Supabase via server proxy
+            await mutateSupabaseViaServer({
+                action: 'status',
+                id: logId,
+                status: newStatus,
+                reviewedBy: reviewer,
+                triageNotes: notes
+            });
+
+            // 2. Local Server
+            try {
+                await fetch('/api/logs/status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: logId, status: newStatus, reviewedBy: reviewer, triageNotes: notes })
+                });
+            } catch (e) {}
+
+            closeInspectDrawer();
+            showToast(`Asset marked as ${newStatus}`, "success");
+            await refreshMetrics();
+            await loadBacklogTable();
+        }
+
+        async function deleteCurrentInspectedLog() {
+            if (!adminState.currentInspectedItem) return;
+            const id = adminState.currentInspectedItem.id;
+            closeInspectDrawer();
+            await quickDeleteLog(id);
+        }
+
+        // 11. User Directory & Login Auditing
+        async function loadUsersDirectory() {
+            try {
+                const res = await fetch('/api/admin/users');
+                if (res.ok) {
+                    const data = await res.json();
+                    adminState.users = data.users || [];
+                    renderUsersTable(adminState.users);
+                }
+            } catch (e) {
+                console.warn("Could not load users:", e.message);
+            }
+
+            // Also load login stream
+            try {
+                const resLogins = await fetch('/api/admin/logins');
+                if (resLogins.ok) {
+                    const dataLogins = await resLogins.json();
+                    adminState.logins = dataLogins.logins || [];
+                    renderLoginStream(adminState.logins);
+                }
+            } catch (e) {}
+        }
+
+        function renderUsersTable(users) {
+            const tbody = document.getElementById('users-table-body');
+            if (!users || users.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="p-8 text-center text-zinc-500">
+                            No user accounts registered yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = users.map(u => {
+                const avatar = u.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.email)}&background=374151&color=fff`;
+                const dateStr = new Date(u.lastActive || Date.now()).toLocaleDateString() + ' ' + new Date(u.lastActive || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const isSuspended = u.status === 'suspended';
+
+                return `
+                    <tr class="hover:bg-zinc-900/40 transition-colors">
+                        <td class="p-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="${avatar}" class="w-7 h-7 rounded-full border border-zinc-700 object-cover" alt="Avatar">
+                                <div>
+                                    <span class="font-medium text-zinc-200 block truncate max-w-[140px]">${escapeHtml(u.displayName || u.email.split('@')[0])}</span>
+                                    <span class="text-[10px] font-mono text-zinc-400 truncate block max-w-[150px]">${escapeHtml(u.email)}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-900 text-zinc-300 border border-zinc-800">
+                                ${escapeHtml(u.provider || 'google.com')}
+                            </span>
+                        </td>
+                        <td class="p-3">
+                            ${(() => {
+                                const isOwnerAdmin = isAuthorizedAdmin(u.email) || u.role === 'Super Admin';
+                                const normalizedRole = isOwnerAdmin ? 'Super Admin' : 'Regular User';
+                                return `
+                            <select onchange="updateUserRole('${escapeHtml(u.email)}', this.value)" class="bg-zinc-950 border ${normalizedRole === 'Super Admin' ? 'border-amber-500/40 text-amber-300' : 'border-zinc-700 text-zinc-200'} text-xs rounded px-2.5 py-1 focus:outline-none">
+                                <option value="Super Admin" ${normalizedRole === 'Super Admin' ? 'selected' : ''}>Super Admin</option>
+                                <option value="Regular User" ${normalizedRole === 'Regular User' ? 'selected' : ''}>Regular User</option>
+                            </select>`;
+                            })()}
+                        </td>
+                        <td class="p-3">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono ${isSuspended ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}">
+                                ${isSuspended ? 'Suspended' : 'Active'}
+                            </span>
+                        </td>
+                        <td class="p-3 font-mono text-zinc-300">${u.scanCount || 0}</td>
+                        <td class="p-3 font-mono ${u.violationCount > 0 ? 'text-amber-400 font-bold' : 'text-zinc-500'}">${u.violationCount || 0}</td>
+                        <td class="p-3 font-mono text-zinc-400 text-[11px] whitespace-nowrap">${dateStr}</td>
+                        <td class="p-3 text-right">
+                            <button onclick="toggleUserStatus('${escapeHtml(u.email)}', '${isSuspended ? 'active' : 'suspended'}')" class="px-2 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium ${isSuspended ? 'text-emerald-400' : 'text-red-400'}">
+                                ${isSuspended ? 'Reactivate' : 'Suspend'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderLoginStream(logins) {
+            const container = document.getElementById('login-stream-container');
+            if (!logins || logins.length === 0) {
+                container.innerHTML = `<div class="p-3 rounded-lg bg-zinc-950/60 border border-zinc-800/80 text-xs text-zinc-500 text-center">No login events recorded.</div>`;
+                return;
+            }
+
+            container.innerHTML = logins.slice(0, 20).map(l => {
+                const date = new Date(l.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                return `
+                    <div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800/80 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span class="font-mono text-zinc-300 font-medium">${escapeHtml(l.userEmail)}</span>
+                            <span class="text-zinc-500">via ${escapeHtml(l.provider || 'Google')}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-zinc-400 font-mono text-[11px]">
+                            <span>IP: ${escapeHtml(l.ip || '127.0.0.1')}</span>
+                            <span>${date}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function updateUserRole(email, newRole) {
+            try {
+                const res = await fetch('/api/admin/users/role', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, role: newRole })
+                });
+                if (res.ok) {
+                    showToast(`Role for ${email} updated to ${newRole}`, "success");
+                    loadUsersDirectory();
+                }
+            } catch (e) {
+                showToast("Role update failed: " + e.message, "error");
+            }
+        }
+
+        async function toggleUserStatus(email, newStatus) {
+            try {
+                const res = await fetch('/api/admin/users/role', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, status: newStatus })
+                });
+                if (res.ok) {
+                    showToast(`User ${email} ${newStatus === 'active' ? 'reactivated' : 'suspended'}`, "info");
+                    loadUsersDirectory();
+                }
+            } catch (e) {
+                showToast("Failed to change user status", "error");
+            }
+        }
+
+        function refreshUsersDirectory() {
+            loadUsersDirectory();
+            showToast("User registry refreshed", "info");
+        }
+
+        // 12. Supabase Diagnostics & Cloud Actions (Direct Browser + Server Proxy Fallback)
+        async function testSupabaseConnection() {
+            const tableLogsEl = document.getElementById('diag-table-logs');
+            const tableUsersEl = document.getElementById('diag-table-users');
+            const alertBanner = document.getElementById('diag-alert-banner');
+
+            if (alertBanner) {
+                alertBanner.classList.add('hidden');
+                alertBanner.innerHTML = '';
+            }
+
+            if (!adminState.supabaseUrl || !adminState.supabaseAnonKey) {
+                tableLogsEl.textContent = 'Supabase unconfigured';
+                tableLogsEl.className = 'font-mono text-xs text-amber-400';
+                tableUsersEl.textContent = 'Supabase unconfigured';
+                tableUsersEl.className = 'font-mono text-xs text-amber-400';
+                showToast("Supabase credentials missing. Enter URL & Anon Key in Cloud Services", "warning");
+                return;
+            }
+
+            tableLogsEl.textContent = 'Checking via server & browser...';
+            tableLogsEl.className = 'font-mono text-xs text-zinc-400';
+            tableUsersEl.textContent = 'Checking via server & browser...';
+            tableUsersEl.className = 'font-mono text-xs text-zinc-400';
+
+            // Primary: Run server-side diagnostics (bypasses browser CORS & gives exact DNS/HTTP/schema details)
+            let serverDiag = null;
+            try {
+                const res = await fetch('/api/admin/supabase/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        supabaseUrl: adminState.supabaseUrl,
+                        supabaseAnonKey: adminState.supabaseAnonKey
+                    })
+                });
+                if (res.ok) {
+                    serverDiag = await res.json();
+                }
+            } catch (e) {
+                console.warn("Server Supabase diagnostic failed:", e.message);
+            }
+
+            if (serverDiag) {
+                const logsInfo = serverDiag.moderation_logs || {};
+                const usersInfo = serverDiag.user_logins || {};
+
+                if (logsInfo.ok) {
+                    tableLogsEl.textContent = `Accessible (${logsInfo.count ?? 0} records)`;
+                    tableLogsEl.className = 'font-mono text-xs text-emerald-400 font-semibold';
+                } else if (logsInfo.schemaOutdated) {
+                    tableLogsEl.textContent = `Outdated Columns — Run SQL Upgrade`;
+                    tableLogsEl.className = 'font-mono text-xs text-amber-400 font-semibold';
+                } else {
+                    tableLogsEl.textContent = logsInfo.error || 'Unreachable';
+                    tableLogsEl.className = 'font-mono text-xs text-red-400';
+                }
+
+                if (usersInfo.ok) {
+                    tableUsersEl.textContent = `Accessible (${usersInfo.count ?? 0} records)`;
+                    tableUsersEl.className = 'font-mono text-xs text-emerald-400 font-semibold';
+                } else {
+                    tableUsersEl.textContent = usersInfo.error || 'Unreachable';
+                    tableUsersEl.className = `font-mono text-xs ${usersInfo.status === 404 || usersInfo.code === 'PGRST205' ? 'text-amber-400' : 'text-red-400'}`;
+                }
+
+                if (serverDiag.ok) {
+                    updateSupabaseSourceIndicator('Supabase Live Connected', 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20');
+                    showToast("Supabase diagnostics passed! Both tables ready.", "success");
+                } else if (alertBanner) {
+                    const issues = [];
+                    if (logsInfo.code === 'ENOTFOUND' || usersInfo.code === 'ENOTFOUND') {
+                        issues.push(`<strong>Non-Existent Supabase Hostname:</strong> <code>${escapeHtml(adminState.supabaseUrl)}</code> does not resolve in DNS. That project may have been deleted or has a typo in the URL.`);
+                        issues.push(`Open <strong>Supabase Dashboard → Project Settings → Data API</strong>, copy your active <strong>Project URL</strong> &amp; <strong>Anon Key</strong>, and update them in <strong>Cloud Services</strong>.`);
+                    } else {
+                        if (logsInfo.schemaOutdated) issues.push(`<strong>moderation_logs</strong> is missing newer columns (<code>status</code>, <code>reviewed_by</code>, <code>triage_notes</code>). Copy &amp; run the updated SQL Migration Blueprint below.`);
+                        else if (!logsInfo.ok) issues.push(`<strong>moderation_logs:</strong> ${escapeHtml(logsInfo.error || 'Connection error')}`);
+                        if (!usersInfo.ok) issues.push(`<strong>user_logins:</strong> ${escapeHtml(usersInfo.error || 'Connection error')}`);
+                    }
+
+                    alertBanner.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="font-semibold text-amber-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>Supabase Diagnostic Details</span>
+                            </div>
+                            <button onclick="toggleCloudModal(true); switchConfigTab('supabase');" class="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-[11px] font-medium">
+                                Update Supabase URL &amp; Key
+                            </button>
+                        </div>
+                        <div class="text-zinc-300 space-y-1">${issues.map(i => `<p>${i}</p>`).join('')}</div>
+                    `;
+                    alertBanner.className = 'p-3.5 rounded-lg border bg-amber-500/10 border-amber-500/30 text-xs space-y-2';
+                    showToast("Supabase diagnostics detected an issue", "warning");
+                }
+                return;
+            }
+
+            // Fallback to direct browser check only if server endpoint unavailable
+            try {
+                const { count, error } = await adminState.supabaseClient
+                    .from('moderation_logs')
+                    .select('*', { count: 'exact', head: true });
+                tableLogsEl.textContent = !error ? `Accessible (${count ?? 0} records)` : `Error: ${error.message}`;
+                tableLogsEl.className = `font-mono text-xs ${!error ? 'text-emerald-400 font-semibold' : 'text-red-400'}`;
+            } catch (err) {
+                tableLogsEl.textContent = 'Failed to connect: ' + err.message;
+                tableLogsEl.className = 'font-mono text-xs text-red-400';
+            }
+
+            try {
+                const { count, error } = await adminState.supabaseClient
+                    .from('user_logins')
+                    .select('*', { count: 'exact', head: true });
+                tableUsersEl.textContent = !error ? `Accessible (${count ?? 0} records)` : `Error: ${error.message}`;
+                tableUsersEl.className = `font-mono text-xs ${!error ? 'text-emerald-400 font-semibold' : 'text-amber-400'}`;
+            } catch (err) {
+                tableUsersEl.textContent = 'Failed to query: ' + err.message;
+                tableUsersEl.className = 'font-mono text-xs text-amber-400';
+            }
+        }
+
+        async function syncLocalToSupabase() {
+            if (!adminState.supabaseUrl || !adminState.supabaseAnonKey) {
+                showToast("Cannot push: Supabase credentials are missing", "error");
+                return;
+            }
+            try {
+                showToast("Pushing local backlogs & logins to Supabase...", "info");
+                const res = await fetch('/api/admin/supabase/push', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        supabaseUrl: adminState.supabaseUrl,
+                        supabaseAnonKey: adminState.supabaseAnonKey
+                    })
+                });
+                const json = await res.json();
+
+                if (!res.ok || !json.success) {
+                    showToast("Push failed: " + (json.error || 'Unknown error'), "error");
+                    await testSupabaseConnection();
+                    return;
+                }
+
+                const loginMsg = json.pushedLogins ? ` & ${json.pushedLogins} logins` : '';
+                showToast(`Pushed ${json.pushedLogs} logs${loginMsg} into Supabase!`, "success");
+                if (json.loginsWarning) {
+                    console.warn("user_logins push notice:", json.loginsWarning);
+                }
+                await testSupabaseConnection();
+                await loadBacklogTable();
+            } catch (err) {
+                showToast("Push error: " + err.message, "error");
+            }
+        }
+
+        async function pullSupabaseToLocal() {
+            if (!adminState.supabaseUrl || !adminState.supabaseAnonKey) {
+                showToast("Supabase is not configured", "error");
+                return;
+            }
+            try {
+                showToast("Pulling Supabase records via server...", "info");
+                const res = await fetch('/api/admin/supabase/pull', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        supabaseUrl: adminState.supabaseUrl,
+                        supabaseAnonKey: adminState.supabaseAnonKey
+                    })
+                });
+                const json = await res.json();
+
+                if (!res.ok || !json.success) {
+                    showToast("Pull failed: " + (json.error || 'Could not reach Supabase'), "error");
+                    await testSupabaseConnection();
+                    return;
+                }
+
+                if (json.pulledCount === 0) {
+                    showToast("Connected! Supabase moderation_logs table is currently empty.", "info");
+                } else {
+                    showToast(`Pulled ${json.pulledCount} logs from Supabase (${json.addedCount} new, ${json.updatedCount} updated)!`, "success");
+                }
+                await testSupabaseConnection();
+                await refreshMetrics();
+                await loadBacklogTable();
+                await loadUsersDirectory();
+            } catch (err) {
+                showToast("Pull failed: " + err.message, "error");
+            }
+        }
+
+        // 13. Export Moderated Content Reports
+        function exportBacklogReport(format) {
+            const records = adminState.backlogs;
+            if (!records || records.length === 0) {
+                showToast("No backlog records to export", "warning");
+                return;
+            }
+
+            if (format === 'json') {
+                const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+                downloadBlob(blob, `precognition_backlog_report_${Date.now()}.json`);
+            } else if (format === 'csv') {
+                const headers = ['ID', 'Asset Name', 'Asset Type', 'User Email', 'Threat Level', 'Safety Score', 'Status', 'Violations Count', 'Created At'];
+                const rows = records.map(r => [
+                    `"${r.id}"`,
+                    `"${(r.assetName || '').replace(/"/g, '""')}"`,
+                    `"${r.assetType || 'image'}"`,
+                    `"${r.userEmail || ''}"`,
+                    `"${r.threatLevel || 'COMPLIANT'}"`,
+                    r.safetyScore ?? 100,
+                    `"${r.status || 'pending'}"`,
+                    (r.violations || []).length,
+                    `"${r.createdAt || ''}"`
+                ]);
+                const csvContent = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                downloadBlob(blob, `precognition_backlog_report_${Date.now()}.csv`);
+            }
+            showToast(`Exported ${records.length} records as ${format.toUpperCase()}`, "success");
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 14. Modals & Policies
+        function openWhitelistModal() {
+            document.getElementById('modal-role-policy').classList.remove('hidden');
+        }
+
+        function closeWhitelistModal() {
+            document.getElementById('modal-role-policy').classList.add('hidden');
+        }
+
+        function savePolicySettings() {
+            const domain = document.getElementById('policy-domain-input').value.trim();
+            const defaultRole = document.getElementById('policy-default-role').value;
+            localStorage.setItem('admin_whitelist_domain', domain);
+            localStorage.setItem('admin_default_role', defaultRole);
+            closeWhitelistModal();
+            showToast("Policy settings applied", "success");
+        }
+
+        // 15. Cloud Services Modal Controls (Admin Portal)
+        function toggleCloudModal(show) {
+            const modal = document.getElementById('cloud-modal');
+            if (!modal) return;
+            if (show) {
+                if (adminState.firebaseConfig) {
+                    document.getElementById('input-firebase-json').value = JSON.stringify(adminState.firebaseConfig, null, 2);
+                }
+                document.getElementById('input-supabase-url').value = adminState.supabaseUrl || '';
+                document.getElementById('input-supabase-anon').value = adminState.supabaseAnonKey || '';
+                document.getElementById('input-hive-key').value = localStorage.getItem('precognition_hive_key') || '';
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function switchConfigTab(tabKey) {
+            const tabs = ['firebase', 'supabase', 'hive'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`cfg-tab-${t}`);
+                const btn = document.getElementById(`btn-cfg-${t}`);
+                if (el) el.classList.add('hidden');
+                if (btn) btn.className = 'px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200 font-medium';
+            });
+            const activeEl = document.getElementById(`cfg-tab-${tabKey}`);
+            const activeBtn = document.getElementById(`btn-cfg-${tabKey}`);
+            if (activeEl) activeEl.classList.remove('hidden');
+            if (activeBtn) activeBtn.className = 'px-2.5 py-1 rounded bg-zinc-800 text-zinc-200 font-medium';
+        }
+
+        function saveCloudConfig() {
+            // Firebase Config parsing
+            const fRaw = document.getElementById('input-firebase-json').value.trim();
+            if (fRaw) {
+                try {
+                    let parsed = null;
+                    let str = fRaw;
+                    const objMatch = str.match(/\{[\s\S]*\}/);
+                    if (objMatch) str = objMatch[0];
+                    try {
+                        parsed = JSON.parse(str);
+                    } catch (e1) {
+                        try {
+                            parsed = (new Function(`return ${str};`))();
+                        } catch (e2) {
+                            const extract = (key) => {
+                                const m = fRaw.match(new RegExp(`${key}['"\\s]*:['"\\s]*([^'"\\s,;]+)`));
+                                return m ? m[1] : '';
+                            };
+                            parsed = {
+                                apiKey: extract('apiKey'),
+                                authDomain: extract('authDomain'),
+                                projectId: extract('projectId'),
+                                storageBucket: extract('storageBucket'),
+                                messagingSenderId: extract('messagingSenderId'),
+                                appId: extract('appId')
+                            };
+                        }
+                    }
+
+                    if (!parsed || !parsed.apiKey) {
+                        throw new Error("Could not find a valid apiKey in configuration");
+                    }
+
+                    adminState.firebaseConfig = parsed;
+                    localStorage.setItem('moderation_firebase_cfg', JSON.stringify(parsed));
+                } catch (e) {
+                    showToast("Firebase Config error: " + e.message, "error");
+                    return;
+                }
+            }
+
+            // Supabase (normalize URL origin & strip whitespace/quotes from key)
+            adminState.supabaseUrl = normalizeSupabaseUrl(document.getElementById('input-supabase-url').value);
+            adminState.supabaseAnonKey = normalizeSupabaseKey(document.getElementById('input-supabase-anon').value);
+            adminState._attemptedServerPull = false;
+            localStorage.setItem('moderation_supabase_url', adminState.supabaseUrl);
+            localStorage.setItem('moderation_supabase_anon', adminState.supabaseAnonKey);
+
+            // Hive AI Key
+            const hiveKey = document.getElementById('input-hive-key').value.trim();
+            localStorage.setItem('precognition_hive_key', hiveKey);
+
+            initFirebaseAndSupabase();
+            toggleCloudModal(false);
+            showToast("Cloud configuration saved successfully!", "success");
+            testSupabaseConnection();
+            loadBacklogTable();
+        }
+
+        function simulateAdminGoogleLogin() {
+            const sampleUser = {
+                uid: 'l1cpFmRzdkcUZibWv7H5iWSZE8V2',
+                displayName: 'Admin (2221650)',
+                email: '2221650@ub.edu.ph',
+                photoURL: 'https://ui-avatars.com/api/?name=2221650&background=f59e0b&color=000'
+            };
+            handleAdminAuthStateChanged(sampleUser);
+            toggleCloudModal(false);
+            showToast("Admin session unlocked (2221650)", "success");
+        }
+
+        function refreshBacklogData() {
+            const icon = document.getElementById('backlog-refresh-icon');
+            if (icon) icon.classList.add('fa-spin');
+            Promise.all([refreshMetrics(), loadBacklogTable()]).then(() => {
+                setTimeout(() => {
+                    if (icon) icon.classList.remove('fa-spin');
+                    showToast("Backlog queue updated", "info");
+                }, 500);
+            });
+        }
+
+        // Toast feedback
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bg = 'bg-zinc-900 border-zinc-700 text-zinc-100';
+            let icon = 'fa-solid fa-circle-info text-blue-400';
+            if (type === 'success') {
+                bg = 'bg-zinc-900 border-emerald-500/40 text-emerald-100';
+                icon = 'fa-solid fa-circle-check text-emerald-400';
+            } else if (type === 'error') {
+                bg = 'bg-zinc-900 border-red-500/40 text-red-100';
+                icon = 'fa-solid fa-circle-exclamation text-red-400';
+            } else if (type === 'warning') {
+                bg = 'bg-zinc-900 border-amber-500/40 text-amber-100';
+                icon = 'fa-solid fa-triangle-exclamation text-amber-400';
+            }
+
+            toast.className = `p-3 rounded-lg border shadow-xl text-xs flex items-center gap-2.5 transition-all transform duration-300 translate-y-2 opacity-0 pointer-events-auto max-w-sm ${bg}`;
+            toast.innerHTML = `<i class="${icon} text-sm"></i><span class="flex-grow">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>

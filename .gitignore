@@ -1,0 +1,17 @@
+# Environment variables & secrets (NEVER commit .env)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & runtime logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Firebase local cache
+.firebase/
+firebase-debug*.log
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db

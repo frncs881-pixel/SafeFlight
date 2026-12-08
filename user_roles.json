@@ -1,0 +1,16 @@
+{
+  "anonymous@guest": {
+    "role": "Regular User",
+    "updatedAt": "2026-11-19T00:10:43.319Z"
+  },
+  "2221650@ub.edu.ph": {
+    "role": "Super Admin",
+    "status": "active",
+    "updatedAt": "2026-11-19T00:14:02.392Z"
+  },
+  "2221650@gmail.com": {
+    "role": "Super Admin",
+    "status": "active",
+    "updatedAt": "2026-11-19T00:14:02.379Z"
+  }
+}
